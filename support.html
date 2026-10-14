@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar Cascade Support</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 3rem 1.25rem; }
+  main { max-width: 42rem; margin: 0 auto; }
+  h1 { font-size: 1.7rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.1rem; margin-top: 1.8rem; }
+  a { color: inherit; }
+  .muted { opacity: 0.7; }
+  ol, ul { padding-left: 1.25rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Calendar Cascade Support</h1>
+  <p class="muted">Help for the Calendar Cascade macOS app and its desktop widget.</p>
+
+  <h2>Requirements</h2>
+  <ul>
+    <li>macOS 26.4 or later.</li>
+    <li>Calendars configured in Apple Calendar (iCloud, Google, Outlook, Exchange, subscribed, or local).</li>
+  </ul>
+
+  <h2>Granting calendar access</h2>
+  <p>The first time the app runs, macOS asks for calendar access. Choose Allow. If you skipped it, open
+  System Settings &gt; Privacy &amp; Security &gt; Calendars, switch Calendar Cascade on, then press Refresh in the app.</p>
+
+  <h2>Choosing which calendars appear</h2>
+  <p>Every calendar starts enabled. Use the checkboxes beside each calendar in the sidebar to show or hide it.
+  Calendars are grouped by account.</p>
+
+  <h2>Colours and the current event</h2>
+  <p>Aura, underline, and corner square each resolve their colour independently. Pick Calendar Colour, Source
+  Colour, or a fixed colour for each. The animated highlight marks the event happening right now.</p>
+
+  <h2>The widget</h2>
+  <ol>
+    <li>Right-click the desktop and choose Edit Widgets.</li>
+    <li>Find Calendar Cascade and add a widget.</li>
+    <li>Choose a page and row size in the widget settings.</li>
+  </ol>
+  <p>The widget reads the list the app prepares. If it shows "Open app to load events", open Calendar Cascade
+  once and press Refresh.</p>
+
+  <h2>Events are missing</h2>
+  <ul>
+    <li>Check the calendar's checkbox in the sidebar.</li>
+    <li>Check whether all-day events are hidden in Display settings.</li>
+    <li>The cascade shows the next 12 months, plus a short recent past window.</li>
+    <li>The widget has its own hide options in its settings panel.</li>
+  </ul>
+
+  <h2>"Open in Calendar" asks for permission</h2>
+  <p>The first time you press it, macOS asks whether Calendar Cascade may control Calendar. Allow lets the
+  button jump straight to the event's date. If you decline, the button still opens Calendar without the date jump.</p>
+
+  <h2>Privacy</h2>
+  <p>The app reads calendars on your Mac and nothing leaves the device. See the
+  <a href="privacy.html">privacy policy</a> for details.</p>
+
+  <h2>Contact</h2>
+  <p>Email <a href="mailto:jaredreabow@gmail.com">jaredreabow@gmail.com</a>. Please include your macOS version
+  and app version (Calendar Cascade menu &gt; About) with any report.</p>
+</main>
+</body>
+</html>
