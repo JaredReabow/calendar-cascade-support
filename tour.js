@@ -68,6 +68,8 @@
           event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      // The close event is queued. A rapid reopen may already have started playback.
+      if (dialog.open) return;
       document.documentElement.classList.remove('viewing');
       if (dialog === movie) player.pause();
     });

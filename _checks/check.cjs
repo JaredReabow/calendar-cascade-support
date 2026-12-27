@@ -93,7 +93,7 @@ async function check_tour(page, audit) {
   await page.waitForFunction(() => document.querySelector('video').currentTime > .2);
   const film = page.locator('video');
   assert.equal(await film.evaluate(v => v.duration), 22);
-  assert.ok(await film.evaluate(v => v.videoWidth === 1600 && v.videoHeight === 900 && !v.error));
+  assert.ok(await film.evaluate(v => v.videoWidth === 1280 && v.videoHeight === 720 && !v.error));
   if (audit) await check_accessibility(page);
   await page.locator('#movie summary').click();
   assert.ok(await page.locator('#tour-text').isVisible());
