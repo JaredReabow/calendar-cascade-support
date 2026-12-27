@@ -1,0 +1,141 @@
+// Run against a local static server or the deployed GitHub Pages subdirectory.
+const assert = require('node:assert/strict');
+const { chromium, webkit } = require('playwright');
+
+const base = new URL(process.env.SITE_URL || 'http://127.0.0.1:58783/');
+const sizes = [320, 360, 375, 390, 430, 640, 768, 801, 830, 920, 960, 1024, 1280, 1440];
+const store = 'https://apps.apple.com/app/id6768040449';
+const reports = [];
+
+// Audit real content, including controls inside the currently open modal.
+async function check_accessibility(page) {
+  if (!(await page.evaluate(() => !!window.axe))) {
+    await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
+  }
+  const violations = await page.evaluate(async () => {
+    const scan = await window.axe.run(document, {runOnly: {type:'tag', values:[
+      'wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'
+    ]}});
+    return scan.violations.map(item => [item.id, item.nodes.map(n => n.target)]);
+  });
+  assert.deepEqual(violations, [], 'Accessibility issues on ' + page.url() + ': ' + JSON.stringify(violations));
+}
+
+// Verify navigation and layouts, including the App Store support and privacy URLs.
+async function check_page(page, file, audit) {
+  const response = await page.goto(new URL(file, base).href);
+  assert.equal(response.status(), 200, file);
+  await page.evaluate(() => document.fonts.ready);
+  assert.equal(await page.locator('h1').count(), 1);
+  assert.equal(await page.locator('a.get').getAttribute('href'), store);
+  for (const width of sizes) {
+    await page.setViewportSize({width, height:width < 800 ? 830 : 900});
+    const problems = await page.evaluate(() => {
+      const errors = [];
+      const width = document.documentElement.clientWidth;
+      if (document.documentElement.scrollWidth > width + 1) errors.push('horizontal overflow');
+      for (const node of document.querySelectorAll('a,button,h1,h2,summary')) {
+        const rect = node.getBoundingClientRect();
+        if (rect.right > width + 1 || rect.left < -1) errors.push(node.textContent.trim());
+      }
+      for (const selector of ['.actions', '.choices']) {
+        if (document.querySelector(selector)?.offsetHeight > 65) errors.push(selector + ' wrap');
+      }
+      return errors;
+    });
+    assert.deepEqual(problems, [], file + ' at ' + width + 'px: ' + problems.join(', '));
+  }
+  const broken = await page.evaluate(async () => {
+    const missing = [];
+    for (const img of document.querySelectorAll('img[src]')) {
+      try { await img.decode(); } catch { missing.push(img.src); }
+    }
+    for (const a of document.links) {
+      if (a.getAttribute('href').startsWith('#') && !document.getElementById(a.hash.slice(1))) missing.push(a.href);
+      if (a.hostname === 'apps.apple.com' && a.pathname !== '/app/id6768040449') missing.push(a.href);
+    }
+    return missing;
+  });
+  assert.deepEqual(broken, []);
+  if (audit) await check_accessibility(page);
+}
+
+async function check_tour(page, audit) {
+  for (const [scene,file] of [['plans','plain'],['time','counts'],['gap','free']]) {
+    const control = page.locator('[data-scene="'+scene+'"]');
+    await control.click();
+    assert.equal(await control.getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('[data-scene][aria-pressed="true"]').count(), 1);
+    const img = page.locator('#sample-image');
+    await img.evaluate(el => el.decode());
+    assert.ok((await img.getAttribute('src')).endsWith('/'+file+'.webp'));
+    assert.ok((await page.locator('#sample a').getAttribute('href')).endsWith('/'+file+'.webp'));
+  }
+  await page.setViewportSize({width:390,height:844});
+  for (const link of await page.locator('[data-photo]').all()) {
+    await link.scrollIntoViewIfNeeded();
+    await link.focus();
+    await link.press('Enter');
+    const photo = page.locator('#photo[open]');
+    await photo.locator('img').evaluate(el => el.decode());
+    assert.equal(await photo.locator('img').evaluate(el=>el.src), await link.evaluate(el=>el.href));
+    await photo.locator('#zoom').click();
+    assert.ok(await photo.locator('.picture-scroll').evaluate(el => el.scrollWidth > el.clientWidth));
+    await photo.locator('#zoom').click();
+    if (audit && await link.evaluate(el=>!!el.closest('.product'))) await check_accessibility(page);
+    await page.keyboard.press('Escape');
+    await photo.waitFor({state:'hidden'});
+    assert.ok(await link.evaluate(el => el === document.activeElement), 'Return focus to image link');
+  }
+  await page.locator('.faq details:last-child summary').click();
+  assert.equal(await page.locator('.faq details:last-child').evaluate(el=>el.open), true);
+  await page.locator('[data-watch]').click();
+  await page.waitForFunction(() => document.querySelector('video').currentTime > .2);
+  const film = page.locator('video');
+  assert.equal(await film.evaluate(v => v.duration), 22);
+  assert.ok(await film.evaluate(v => v.videoWidth === 1600 && v.videoHeight === 900 && !v.error));
+  if (audit) await check_accessibility(page);
+  await page.locator('#movie summary').click();
+  assert.ok(await page.locator('#tour-text').isVisible());
+  await page.locator('#movie [data-close]').click();
+  await page.waitForFunction(() => document.querySelector('video').paused);
+  await page.locator('[data-watch]').click();
+  await page.waitForFunction(() => document.querySelector('video').ended, null, {timeout:42000});
+  await page.keyboard.press('Escape');
+  await page.locator('.widgets .text-link').click();
+  await page.waitForURL('**/support.html#widgets');
+  await page.locator('h2#widgets').waitFor();
+  await page.locator('.foot a[href="privacy.html"]').click();
+  await page.waitForURL('**/privacy.html');
+}
+
+async function check_browser(engine) {
+  const browser = await engine.launch({headless:true});
+  try {
+    const page = await browser.newPage({reducedMotion:'reduce'});
+    page.setDefaultTimeout(10000);
+    const errors = [], requests = [];
+    page.on('pageerror', e => errors.push(e.message));
+    page.on('response', r => { if (r.status() >= 400) errors.push(r.url()+' '+r.status()); });
+    page.on('request', r=>requests.push(r.url()));
+    const audit = engine === chromium;
+    for (const file of ['support.html', 'privacy.html', '']) await check_page(page,file,audit);
+    assert.ok(!requests.some(u => u.endsWith('.mp4')), 'The movie should load on demand');
+    await check_tour(page,audit);
+    assert.deepEqual(errors, []);
+    const plain = await browser.newPage({javaScriptEnabled:false, viewport:{width:375,height:800}});
+    await plain.goto(base.href);
+    assert.equal(await plain.locator('a[data-scene]').count(), 3);
+    assert.equal(await plain.locator('[data-watch]').getAttribute('href'),'assets/screens/tour.mp4');
+    assert.equal(await plain.locator('a.badge').first().getAttribute('href'),store);
+    reports.push(engine.name()+' passed layouts, links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+  } finally { await browser.close(); }
+}
+
+Promise.allSettled([check_browser(chromium),check_browser(webkit)]).then(results=>{
+  for (const report of reports) console.log(report);
+  for (const result of results) if(result.status==='rejected') {
+    console.error(result.reason);
+    process.exitCode=1;
+  }
+});

@@ -1,28 +1,156 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calendar Cascade</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 3rem 1.25rem; }
-  main { max-width: 42rem; margin: 0 auto; }
-  h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
-  ul { padding-left: 1.25rem; }
-  a { color: inherit; }
-  .muted { opacity: 0.7; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalendarCascade for Mac — Your day, in one scroll</title>
+  <meta name="description" content="See work, personal plans and dated reminders in one colourful Mac timeline. Find free time between events, follow countdowns and put your schedule on your desktop.">
+  <link rel="canonical" href="https://jaredreabow.github.io/calendar-cascade-support/">
+  <meta name="theme-color" content="#e5f2ff">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jaredreabow.github.io/calendar-cascade-support/">
+  <meta property="og:title" content="CalendarCascade for Mac — Your day, in one scroll">
+  <meta property="og:description" content="One colourful timeline for your calendars and reminders, with countdowns, free time and Mac widgets.">
+  <meta property="og:image" content="https://jaredreabow.github.io/calendar-cascade-support/assets/brand/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CalendarCascade showing a free hour between coffee and project planning.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/calendarcascade.png">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="tour.js" defer></script>
 </head>
 <body>
-<main>
-  <h1>Calendar Cascade</h1>
-  <p class="muted">Support and privacy information for the Calendar Cascade macOS app.</p>
-  <ul>
-    <li><a href="support.html">Support</a></li>
-    <li><a href="privacy.html">Privacy Policy</a></li>
-  </ul>
-  <p>Contact: <a href="mailto:jaredreabow@gmail.com">jaredreabow@gmail.com</a></p>
-</main>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="./"><img width="40" height="40" src="assets/brand/calendarcascade.png" alt="">CalendarCascade</a>
+      <div class="nav-links"><a href="#timeline">Timeline</a><a href="#widgets">Widgets</a><a href="support.html">Support</a></div>
+      <a class="get" href="https://apps.apple.com/app/id6768040449">Get for Mac <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <img class="lake" src="assets/brand/lake.svg" alt="" fetchpriority="high">
+      <div class="wrap introduction">
+        <div class="pitch">
+          <h1 id="headline">Your day,<br>in <em>one scroll.</em></h1>
+          <p>Bring your Mac calendars and reminders into one colourful timeline. See what’s next and find the free time in between.</p>
+          <div class="actions">
+            <a class="badge" href="https://apps.apple.com/app/id6768040449"><img src="assets/brand/app-store.svg" width="187" height="48" alt="Download on the Mac App Store"></a>
+            <a class="watch" href="assets/screens/tour.mp4" data-watch><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14.5"/><path d="M13 10.5 22 16l-9 5.5z"/></svg> Watch demo <span>22s</span></a>
+          </div>
+        </div>
+        <div class="product">
+          <a href="assets/screens/calendars.webp" class="window" data-photo>
+            <span class="sr-only">Enlarge picture of </span><span class="titlebar"><i></i>Calendar Cascade</span>
+            <img src="assets/screens/calendars.webp" alt="A Mac timeline with a design review now, coffee in 45 minutes and an hour free before project planning. Calendars from Google, iCloud and Outlook are turned on." width="1568" height="868" fetchpriority="high">
+            <span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M4 14v6h6m-6 0 6-6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="timeline-copy">
+        <p class="eyebrow">The timeline</p>
+        <h2 id="timeline-title">Where does a spare <em>hour fit?</em></h2>
+        <p>It’s 10:15. You’re in a design review, coffee is at 11 and the team meets at 12:30. Explore the same morning three ways.</p>
+        <div class="choices" role="group" aria-label="Sample timeline view">
+          <a href="assets/screens/plain.webp" data-scene="plans" aria-controls="sample">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path class="spot" d="M4 6h3M4 12h3M4 18h3"/></svg>
+            <span>All your plans</span>
+          </a>
+          <a href="assets/screens/counts.webp" data-scene="time" aria-controls="sample">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg>
+            <span>Countdowns</span>
+          </a>
+          <a href="assets/screens/free.webp" data-scene="gap" aria-controls="sample">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14M5 21h14M7 3v3c0 3 3 4 5 6-2 2-5 3-5 6v3M17 3v3c0 3-3 4-5 6 2 2 5 3 5 6v3"/></svg>
+            <span>Free time</span>
+          </a>
+        </div>
+        <p class="explanation" aria-live="polite" aria-atomic="true">Coffee finishes at 11:30. That leaves an hour for a walk before project planning. Show gaps as short as 15 minutes.</p>
+      </div>
+      <div class="sample" id="sample">
+        <div class="timeline-art">
+          <a href="assets/screens/free.webp" data-photo class="window">
+            <span class="sr-only">Enlarge picture of </span><span class="titlebar"><i></i>Calendar Cascade</span>
+            <img id="sample-image" src="assets/screens/free.webp" width="980" height="868" alt="An hour of free time appears between Coffee with Mia and Project planning.">
+            <span class="expand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 4h6v6m-6 0 6-6M4 14v6h6m-6 0 6-6"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="widgets" class="widgets" aria-labelledby="widget-title">
+      <div class="wrap widget-layout">
+        <div class="widget-copy">
+          <p class="eyebrow">Mac widgets</p>
+          <h2 id="widget-title">Your next three plans, <em>at a glance.</em></h2>
+          <p>Keep the Next Events widget beside your work, or choose a detailed list to see further ahead. Select an event to open its details in CalendarCascade.</p>
+          <p class="compat">Add widgets to the desktop on macOS 14 or later, or find them in Notification Centre on macOS 12 and 13.</p>
+          <a class="text-link" href="support.html#widgets">Set up your widgets <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="widget-shots">
+          <a class="widget-deep" data-photo href="assets/screens/detail.webp"><img src="assets/screens/detail.webp" width="888" height="732" alt="Enlarge the detailed dark widget listing seven upcoming plans with dates and countdowns."></a>
+          <a class="widget-short" data-photo href="assets/screens/next.webp"><img src="assets/screens/next.webp" width="684" height="448" alt="Enlarge the light Next Events widget showing a design review, coffee and project planning with start times."></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap answers" aria-labelledby="questions">
+      <div>
+        <p class="eyebrow">Getting started</p>
+        <h2 id="questions">Make it <em>yours.</em></h2>
+        <a class="text-link" href="support.html">Explore the support guide <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Which calendars can I use?</summary>
+          <p>CalendarCascade brings together the accounts you’ve added to Apple Calendar, including iCloud, Google, Outlook and Exchange, plus local and subscribed calendars. Choose the ones you want in the sidebar.</p>
+        </details>
+        <details>
+          <summary>How can I tell my calendars apart?</summary>
+          <p>Give work and personal plans their own colours. Set the outline, underline and corner marker separately, and use an animated highlight to follow the current event.</p>
+        </details>
+        <details>
+          <summary>Can I see my reminders too?</summary>
+          <p>Yes. Turn on <strong>Include Dated Reminders</strong> and allow Reminders access. Incomplete tasks with a due date appear alongside your events. Free time is calculated from your busy events.</p>
+        </details>
+        <details>
+          <summary>Will it work on my Mac?</summary>
+          <p>CalendarCascade runs on Intel and Apple silicon Macs with macOS 12 Monterey or later. Allow Calendar access to see your events. Desktop placement and configurable widgets are available from macOS 14.</p>
+        </details>
+      </div>
+    </section>
+    <section class="finish" aria-labelledby="finish-title">
+      <div class="wrap">
+        <img class="end-icon" src="assets/brand/calendarcascade.png" width="72" height="72" alt="">
+        <h2 id="finish-title">Bring your day <em>together.</em></h2>
+        <a class="badge" href="https://apps.apple.com/app/id6768040449"><img src="assets/brand/app-store.svg" width="187" height="48" alt="Download on the Mac App Store"></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap foot">
+    <a class="brand" href="./"><img width="30" height="30" src="assets/brand/calendarcascade.png" alt="">CalendarCascade</a>
+    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="mailto:jaredreabow@gmail.com">Contact</a></nav>
+    <small>© Jared Reabow</small>
+  </footer>
+
+  <dialog id="movie" aria-labelledby="movie-title">
+    <div class="viewer-head"><h2 id="movie-title">CalendarCascade in 22 seconds</h2><button type="button" data-close aria-label="Close demo">×</button></div>
+    <video controls playsinline muted preload="none" poster="assets/screens/poster.webp" width="1600" height="900" aria-label="Silent CalendarCascade demo with on-screen instructions" aria-describedby="tour-text">
+      <source src="assets/screens/tour.mp4" type="video/mp4">
+      <a href="assets/screens/tour.mp4">Open the video</a>
+    </video>
+    <details><summary>Read the walkthrough</summary><p id="tour-text">In the sidebar, switching Personal off hides Coffee with Mia. Switching it on brings coffee back. Show Relative Countdowns puts “in 45m” above coffee. Show Free-Time Gaps reveals an hour between coffee and project planning. The Detailed and Next Events widgets show the same plans in two sizes.</p></details>
+  </dialog>
+  <dialog id="photo" aria-labelledby="photo-title">
+    <div class="viewer-head"><h2 id="photo-title">Sample day</h2><button type="button" id="zoom" aria-pressed="false">Zoom in</button><button type="button" data-close aria-label="Close picture">×</button></div>
+    <div class="picture-scroll"><img alt=""></div>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,6 @@
+{
+  "name": "calendarcascade-site-checks",
+  "private": true,
+  "scripts": { "test": "node check.cjs" },
+  "devDependencies": { "axe-core": "4.14.1", "playwright": "1.61.1" }
+}

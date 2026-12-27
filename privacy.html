@@ -1,41 +1,45 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-AU">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calendar Cascade Privacy Policy</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 3rem 1.25rem; }
-  main { max-width: 42rem; margin: 0 auto; }
-  h1 { font-size: 1.7rem; margin-bottom: 0.25rem; }
-  h2 { font-size: 1.1rem; margin-top: 1.8rem; }
-  a { color: inherit; }
-  .muted { opacity: 0.7; }
-  ul { padding-left: 1.25rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CalendarCascade Privacy Policy</title>
+  <meta name="description" content="How CalendarCascade uses calendar and reminder permissions on your Mac, stores widget data and handles optional usage and crash diagnostics.">
+  <link rel="canonical" href="https://jaredreabow.github.io/calendar-cascade-support/privacy.html">
+  <meta name="theme-color" content="#e5f2ff">
+  <link rel="icon" href="assets/brand/calendarcascade.png">
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
-<main>
-  <h1>Calendar Cascade Privacy Policy</h1>
-  <p class="muted">Effective date: 20 December 2026</p>
+<body class="reading">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="./"><img width="40" height="40" src="assets/brand/calendarcascade.png" alt="">CalendarCascade</a>
+      <div class="nav-links"><a href="./#timeline">Timeline</a><a href="./#widgets">Widgets</a><a href="support.html">Support</a></div>
+      <a class="get" href="https://apps.apple.com/app/id6768040449">Get for Mac <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
+    </nav>
+  </header>
+<main id="main" class="article">
+  <h1>Privacy <em>policy</em></h1>
+  <p class="muted">Effective 27 December 2026</p>
 
-  <p>Calendar Cascade is a macOS application published by Jared Reabow. This policy explains what the app
+  <p>CalendarCascade is a macOS application published by Jared Reabow. This policy explains what the app
   does with your information. Calendar data remains on your Mac. Optional diagnostics are described below.</p>
 
   <h2>What the app accesses</h2>
-  <p>With your permission, Calendar Cascade reads events, calendars, and calendar accounts from Apple Calendar
+  <p>With your permission, CalendarCascade reads events, calendars, and calendar accounts from Apple Calendar
   on your Mac using Apple's EventKit framework. It also reads your RSVP status and organizer flag for meeting
   invitations so it can display them. The app requests this access the first time it runs, and you can revoke
   it at any time in System Settings under Privacy &amp; Security &gt; Calendars.</p>
+  <p>If you turn on <strong>Include Dated Reminders</strong> and grant separate Reminders access, CalendarCascade also reads incomplete reminders with a due date, including their titles, due dates and lists. You can turn the feature off in the sidebar and manage Reminders permission in macOS privacy settings.</p>
   <p>Your Mac may sync your calendars with providers such as iCloud, Google, or Microsoft. That syncing is
-  performed by macOS and those providers under their own terms. Calendar Cascade does not control it and does
+  performed by macOS and those providers under their own terms. CalendarCascade does not control it and does
   not talk to those services directly.</p>
 
   <h2>What the app stores</h2>
   <ul>
-    <li>A snapshot of your upcoming events and your display settings, stored in the app's own container so the
-    widget can render without reading your calendars itself.</li>
+    <li>A snapshot of your timeline, including events, any included reminders, calendar information and display settings, stored in a local container shared by the app and its widget.</li>
     <li>Your per-calendar visibility choices and styling options, stored in the app's preferences.</li>
   </ul>
   <p>The app also stores your diagnostics consent and, if diagnostics are enabled, a random installation identifier and local diagnostic counters.</p>
@@ -46,16 +50,22 @@
   <p>Turning off both diagnostics options stops future reports and clears the local installation identifier and counters. For questions about previously received reports or deletion, contact the developer below.</p>
 
   <h2>Widget and calendar information</h2>
-  <p>Calendar and widget information is stored locally on your Mac. Calendar access is controlled in macOS Privacy &amp; Security settings. Revoking access prevents further authorized calendar reads; macOS and the app determine when the change is reflected.</p>
+  <p>Widgets can use the saved snapshot. When <strong>Refresh Widgets in Background</strong> is on, widgets can also read updated events and any enabled dated reminders using existing permissions, including while the app is closed. macOS schedules widget updates. You can change this setting in the app’s sidebar.</p>
+  <p>Calendar and widget information is stored locally on your Mac. Calendar access is controlled in macOS Privacy &amp; Security settings. Revoking access prevents further authorized calendar reads. macOS and the app determine when the change is reflected.</p>
 
   <h2>Children</h2>
-  <p>Calendar Cascade is a general-purpose calendar viewer and is not directed at children.</p>
+  <p>CalendarCascade is a general-purpose calendar viewer and is not directed at children.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes, the updated version will be posted at this URL with a new effective date.</p>
 
   <h2>Contact</h2>
-  <p>Questions about this policy: <a href="mailto:jaredreabow@gmail.com">jaredreabow@gmail.com</a></p>
+  <p>For questions about this policy, email <a href="mailto:jaredreabow@gmail.com">jaredreabow@gmail.com</a>.</p>
 </main>
+  <footer class="wrap foot">
+    <a class="brand" href="./"><img width="30" height="30" src="assets/brand/calendarcascade.png" alt="">CalendarCascade</a>
+    <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="mailto:jaredreabow@gmail.com">Contact</a></nav>
+    <small>© Jared Reabow</small>
+  </footer>
 </body>
 </html>
