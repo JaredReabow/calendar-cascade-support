@@ -1,5 +1,11 @@
 # Website changelog
 
+## 28 December 2026
+
+- Added the verified Windows Microsoft Store and Linux ARM64 Snapcraft links to a compact desktop section.
+- Clarified support guidance for local iCalendar (.ics) imports on Windows and Linux alongside the Mac guide.
+- Updated privacy wording for the platform-specific calendar access, local data handling and Mac diagnostics differences.
+
 ## 27 December 2026
 
 - See CalendarCascade in a 22-second video or explore three views of the same morning.

@@ -1,5 +1,11 @@
 # CalendarCascade website history
 
+## 28 December 2026
+
+Added a compact Windows and Linux desktop section to the product page with links to the verified Microsoft Store listing and ARM64 Snapcraft listing. Kept the Mac product story, demo, screenshots and App Store calls to action intact.
+
+Expanded support and privacy guidance with platform-specific setup and data-handling details for the Microsoft Store and Snapcraft editions. The copy describes their local iCalendar (.ics) workflow without claiming Mac-only features or universal feature parity.
+
 ## 27 December 2026
 
 The App Store marketing URL previously opened a directory of links. The website now opens with a product tour, an App Store download link, screenshots, a hands-on sample timeline, desktop widget examples and setup answers. The support and privacy URLs stay the same.

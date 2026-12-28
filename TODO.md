@@ -1,6 +1,7 @@
 # Website release checklist
 
 - [x] Verify product claims and storefront links.
+- [x] Link the verified Microsoft Store and Linux ARM64 Snapcraft listings from the product page.
 - [x] Render the product views with fictional events and inspect the video.
 - [x] Add the sample timeline, zoomable pictures and text walkthrough.
 - [x] Keep the support and privacy links used by the App Store.

@@ -112,6 +112,22 @@ p { color: var(--body); font-size: clamp(1.05rem, 1.28vw, 1.18rem); line-height:
 .widget-deep { width: 76%; left: 0; top: 0 }
 .widget-short { width: 61%; right: 0; bottom: 0 }
 .widget-shots img { width: 100% }
+
+/* Windows and Linux editions sit between the Mac story and setup answers. */
+.desktop { padding-block: clamp(4.5rem, 7vw, 7rem); background: linear-gradient(180deg, #f6f3eb 0%, #eef4fb 100%) }
+.desktop-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(2.4rem, 5vw, 5.5rem); align-items: start; max-width: 1170px }
+.desktop-intro > p:not(.eyebrow) { margin-top: 1.3rem }
+.desktop-platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem }
+.platform { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(1.35rem, 2.2vw, 1.85rem); border-radius: 1.25rem; color: #f4f7fc; background: linear-gradient(145deg, #172b4d, #101d33); box-shadow: 0 22px 45px -25px #10274a70 }
+.platform-label { margin: 0; color: #ffda94; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase }
+.platform h3 { margin: .75rem 0 .65rem; color: #fff; font-size: clamp(1.28rem, 1.8vw, 1.58rem); line-height: 1.18; letter-spacing: -.035em }
+.platform p:not(.platform-label) { color: #cddaf0; font-size: .98rem; line-height: 1.55 }
+.platform-link { display: inline-flex; align-items: center; gap: .55rem; margin-top: auto; padding-top: 1.1rem; color: #ffda94; font-size: .96rem; font-weight: 700 }
+.platform-link span { transition: transform .2s; font-size: 1.2em }
+.platform-link:hover, .platform-link:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .28rem }
+.platform-link:hover span, .platform-link:focus-visible span { transform: translateX(4px) }
+.platform .platform-link:focus-visible { outline-color: #ffda94 }
+
 .answers { grid-template-columns: .83fr 1.17fr; align-items: start }
 .answers .text-link { margin-top: 1rem }
 .faq { border-top: 1px solid var(--line) }
@@ -177,6 +193,7 @@ dialog summary { padding-block: .9rem }
   .watch { font-size: .97rem; gap: .44rem }
   .nav { gap: 1.8rem }
   .timeline, .widget-layout, .answers { gap: 5% }
+  .desktop-layout { gap: 5% }
   .choices > * { padding: .67rem .78rem; font-size: .895rem }
   .product { width: 101% }
 }
@@ -216,6 +233,9 @@ dialog summary { padding-block: .9rem }
   .product { transform: none; width: min(100%, 580px) }
   .lake { width: 144%; left: -22%; height: 290px }
   .timeline, .widget-layout, .answers { grid-template-columns: minmax(0,1fr); gap: 2.1rem; max-width: 560px; padding-block: 4.4rem }
+  .desktop-layout { grid-template-columns: minmax(0,1fr); gap: 2.2rem; max-width: 560px }
+  .desktop-intro { text-align: center }
+  .desktop-intro > p:not(.eyebrow) { max-width: 35em; margin-inline: auto }
   .timeline-copy > p.explanation { min-height: 0 }
   .widget-copy, .widget-shots { grid-column: auto; grid-row: auto }
   .widget-shots { width: 96%; margin: .75rem auto 0 }
@@ -251,6 +271,9 @@ dialog summary { padding-block: .9rem }
   .choices svg { display: none }
   .sample { border-radius: 1.35rem }
   .timeline, .widget-layout, .answers { padding-block: 3.8rem; gap: 1.6rem }
+  .desktop { padding-block: 3.8rem }
+  .desktop-platforms { grid-template-columns: minmax(0,1fr) }
+  .platform h3 { font-size: 1.38rem }
   .widget-shots a { border-radius: 1rem }
   .finish h2 { font-size: 2.75rem }
   .finish .end-icon { width: 58px }

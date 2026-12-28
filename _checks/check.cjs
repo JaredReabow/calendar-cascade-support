@@ -5,6 +5,8 @@ const { chromium, webkit } = require('playwright');
 const base = new URL(process.env.SITE_URL || 'http://127.0.0.1:58783/');
 const sizes = [320, 360, 375, 390, 430, 640, 768, 801, 830, 920, 960, 1024, 1280, 1440];
 const store = 'https://apps.apple.com/app/id6768040449';
+const windowsStore = 'https://apps.microsoft.com/detail/9p4zj839mb6n';
+const linuxStore = 'https://snapcraft.io/calendarcascade';
 const reports = [];
 
 // Audit real content, including controls inside the currently open modal.
@@ -28,16 +30,25 @@ async function check_page(page, file, audit) {
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator('h1').count(), 1);
   assert.equal(await page.locator('a.get').getAttribute('href'), store);
+  if (file === '' || file === 'support.html') {
+    const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(a => a.getAttribute('href')));
+    for (const expected of [windowsStore,linuxStore]) {
+      assert.ok(hrefs.includes(expected), file + ' must link to ' + expected);
+    }
+  }
   for (const width of sizes) {
     await page.setViewportSize({width, height:width < 800 ? 830 : 900});
     const problems = await page.evaluate(() => {
       const errors = [];
       const width = document.documentElement.clientWidth;
       if (document.documentElement.scrollWidth > width + 1) errors.push('horizontal overflow');
-      for (const node of document.querySelectorAll('a,button,h1,h2,summary')) {
+      for (const node of document.querySelectorAll('a,button,h1,h2,h3,summary')) {
         const rect = node.getBoundingClientRect();
         if (rect.right > width + 1 || rect.left < -1) errors.push(node.textContent.trim());
       }
+      const platforms = [...document.querySelectorAll('.platform')].map(node => node.getBoundingClientRect());
+      const overlaps = (a,b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      if (platforms.some((a,i) => platforms.some((b,j) => j > i && overlaps(a,b)))) errors.push('.platform overlap');
       for (const selector of ['.actions', '.choices']) {
         if (document.querySelector(selector)?.offsetHeight > 65) errors.push(selector + ' wrap');
       }
@@ -53,6 +64,8 @@ async function check_page(page, file, audit) {
     for (const a of document.links) {
       if (a.getAttribute('href').startsWith('#') && !document.getElementById(a.hash.slice(1))) missing.push(a.href);
       if (a.hostname === 'apps.apple.com' && a.pathname !== '/app/id6768040449') missing.push(a.href);
+      if (a.hostname === 'apps.microsoft.com' && a.pathname !== '/detail/9p4zj839mb6n') missing.push(a.href);
+      if (a.hostname === 'snapcraft.io' && a.pathname !== '/calendarcascade') missing.push(a.href);
     }
     return missing;
   });
@@ -128,7 +141,9 @@ async function check_browser(engine) {
     assert.equal(await plain.locator('a[data-scene]').count(), 3);
     assert.equal(await plain.locator('[data-watch]').getAttribute('href'),'assets/screens/tour.mp4');
     assert.equal(await plain.locator('a.badge').first().getAttribute('href'),store);
-    reports.push(engine.name()+' passed layouts, links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+    assert.equal(await plain.locator('#desktop a[href="'+windowsStore+'"]').count(), 1);
+    assert.equal(await plain.locator('#desktop a[href="'+linuxStore+'"]').count(), 1);
+    reports.push(engine.name()+' passed layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
   } finally { await browser.close(); }
 }
 
