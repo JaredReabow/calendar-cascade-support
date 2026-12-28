@@ -1,5 +1,9 @@
 # Website changelog
 
+## 29 December 2026
+
+- Added an expandable Linux timeline with seven sample events beside the Windows and Linux introduction.
+
 ## 28 December 2026
 
 - Added the verified Windows Microsoft Store and Linux ARM64 Snapcraft links to a compact desktop section.

@@ -36,6 +36,18 @@ async function check_page(page, file, audit) {
       assert.ok(hrefs.includes(expected), file + ' must link to ' + expected);
     }
   }
+  if (file === '') {
+    const preview = page.locator('.desktop-preview[data-photo]');
+    assert.equal(await preview.getAttribute('href'), 'assets/screens/linux-timeline.png');
+    // WebKit waits for a lazy image to approach the viewport before fetching it.
+    await preview.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.desktop-preview img').naturalWidth > 0);
+    const dimensions = await preview.locator('img').evaluate(async img => {
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    });
+    assert.deepEqual(dimensions, [1440, 940]);
+  }
   for (const width of sizes) {
     await page.setViewportSize({width, height:width < 800 ? 830 : 900});
     const problems = await page.evaluate(() => {
@@ -48,6 +60,8 @@ async function check_page(page, file, audit) {
       }
       const platforms = [...document.querySelectorAll('.platform')].map(node => node.getBoundingClientRect());
       const overlaps = (a,b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      const preview = document.querySelector('.desktop-preview')?.getBoundingClientRect();
+      if (preview && platforms.some(card => overlaps(card, preview))) errors.push('preview overlaps store links');
       if (platforms.some((a,i) => platforms.some((b,j) => j > i && overlaps(a,b)))) errors.push('.platform overlap');
       for (const selector of ['.actions', '.choices']) {
         if (document.querySelector(selector)?.offsetHeight > 65) errors.push(selector + ' wrap');

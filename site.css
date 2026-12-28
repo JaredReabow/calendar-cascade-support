@@ -115,9 +115,13 @@ p { color: var(--body); font-size: clamp(1.05rem, 1.28vw, 1.18rem); line-height:
 
 /* Windows and Linux editions sit between the Mac story and setup answers. */
 .desktop { padding-block: clamp(4.5rem, 7vw, 7rem); background: linear-gradient(180deg, #f6f3eb 0%, #eef4fb 100%) }
-.desktop-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(2.4rem, 5vw, 5.5rem); align-items: start; max-width: 1170px }
+.desktop-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(2.4rem, 5vw, 5.5rem); align-items: center; row-gap: clamp(1.75rem, 3vw, 2.75rem); max-width: 1170px }
 .desktop-intro > p:not(.eyebrow) { margin-top: 1.3rem }
-.desktop-platforms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem }
+.desktop-preview { display: block; min-width: 0; color: var(--blue); cursor: zoom-in; border-radius: .8rem }
+.desktop-preview img { width: 100%; border-radius: .8rem; box-shadow: 0 20px 38px -20px #10274a82, 0 0 0 1px #1127471c }
+.desktop-preview span { display: flex; align-items: center; justify-content: center; gap: .5rem; padding-top: .9rem; font-size: .94rem; font-weight: 700 }
+.desktop-preview:hover span, .desktop-preview:focus-visible span { text-decoration: underline; text-underline-offset: .25rem }
+.desktop-platforms { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem }
 .platform { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(1.35rem, 2.2vw, 1.85rem); border-radius: 1.25rem; color: #f4f7fc; background: linear-gradient(145deg, #172b4d, #101d33); box-shadow: 0 22px 45px -25px #10274a70 }
 .platform-label { margin: 0; color: #ffda94; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase }
 .platform h3 { margin: .75rem 0 .65rem; color: #fff; font-size: clamp(1.28rem, 1.8vw, 1.58rem); line-height: 1.18; letter-spacing: -.035em }
@@ -193,7 +197,7 @@ dialog summary { padding-block: .9rem }
   .watch { font-size: .97rem; gap: .44rem }
   .nav { gap: 1.8rem }
   .timeline, .widget-layout, .answers { gap: 5% }
-  .desktop-layout { gap: 5% }
+  .desktop-layout { column-gap: 5% }
   .choices > * { padding: .67rem .78rem; font-size: .895rem }
   .product { width: 101% }
 }

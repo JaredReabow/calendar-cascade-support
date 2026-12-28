@@ -17,3 +17,7 @@ The tour has 550 frames at 25 fps, a 1600 × 900 H.264 video stream and a text w
 ## 27 December 2026 · Video delivery
 
 Playback on the public connection spent long periods buffering the initial 4.2 MB video. Replaced continuous camera moves with direct cuts between the same views and retained the animated pointer, control changes and widget entrance. The final 1280 × 720 H.264 file runs for the same 22 seconds at 25 fps and weighs about 0.56 MB.
+
+## 29 December 2026 · Desktop preview
+
+The Windows and Linux section now includes the 1440 × 940 CalendarCascade 1.0.9 Linux window published on the Snap Store. The image uses three fictional calendars, loads on demand and opens in the existing keyboard-accessible photo viewer.
