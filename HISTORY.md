@@ -21,3 +21,7 @@ Playback on the public connection spent long periods buffering the initial 4.2 M
 ## 29 December 2026 · Desktop preview
 
 The Windows and Linux section now includes the 1440 × 940 CalendarCascade 1.0.9 Linux window published on the Snap Store. The image uses three fictional calendars, loads on demand and opens in the existing keyboard-accessible photo viewer.
+
+## 29 December 2026 · Linux architecture support
+
+The Snap Store now serves CalendarCascade 1.0.9 on AMD64 revision 7 and ARM64 revision 6. Both public downloads matched their publisher digests. The product, support and privacy pages name both architectures and use the same store listing. Local Chromium and WebKit checks passed at 14 widths, including the full 22-second tour, image zoom and keyboard navigation. Chromium also passed the accessibility scan.

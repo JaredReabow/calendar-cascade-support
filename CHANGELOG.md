@@ -2,6 +2,7 @@
 
 ## 29 December 2026
 
+- Listed both x86-64 and ARM64 Linux downloads on the product, support and privacy pages.
 - Added an expandable Linux timeline with seven sample events beside the Windows and Linux introduction.
 
 ## 28 December 2026
