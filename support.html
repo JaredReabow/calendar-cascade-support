@@ -24,46 +24,121 @@
   <h1>Help <em>&amp; support</em></h1>
   <p class="lead">Set up CalendarCascade on your Mac, or import local calendar files with the Windows and Linux editions.</p>
 
-  <h2>Getting started on Mac</h2>
-  <p>CalendarCascade supports macOS 12 Monterey and later. It reads calendars set up in Apple Calendar, including iCloud, Google, Microsoft, Exchange, subscribed, and local calendars.</p>
-  <p>Choose <strong>Allow Full Access</strong> or <strong>Allow</strong> when macOS asks for Calendar access. To add an account, choose <strong>Accounts</strong> in the toolbar, set it up in Internet Accounts, then return and choose <strong>Refresh</strong>.</p>
+  <!-- Native radios filter only the shortcuts. Every answer remains readable
+       and independently linkable, including from the app and the product tour. -->
+  <nav id="guide" aria-label="Setup and troubleshooting" tabindex="-1">
+    <fieldset>
+      <legend>Choose your computer</legend>
+      <input type="radio" name="computer" id="mac" class="sr-only" checked>
+      <label for="mac">Mac</label>
+      <input type="radio" name="computer" id="windows" class="sr-only">
+      <label for="windows">Windows</label>
+      <input type="radio" name="computer" id="linux" class="sr-only">
+      <label for="linux">Linux</label>
+      <div class="mac-topics">
+        <a href="#mac-setup">Set up my Mac</a>
+        <a href="#access">Restore Calendar access</a>
+        <a href="#mac-missing">Find missing events</a>
+        <a href="#display">Adjust the timeline</a>
+        <a href="#reminders">Include dated reminders</a>
+        <a href="#widgets">Add or update a widget</a>
+      </div>
+      <div class="file-topics">
+        <a href="#windows-linux">Import my first .ics file</a>
+        <a href="#file-missing">Fix an empty timeline</a>
+        <a href="#file-refresh">Update an older import</a>
+        <a href="#accounts">Find my <span class="windows-name">Windows</span><span class="linux-name">Linux</span> accounts</a>
+      </div>
+    </fieldset>
+    <a href="#contact">Contact support</a>
+  </nav>
 
-  <h2 id="access">Restore Mac Calendar access</h2>
-  <p>Choose <strong>Open Calendar Privacy Settings</strong> in the app, or go to System Settings → Privacy &amp; Security → Calendars. On Monterey, use System Preferences → Security &amp; Privacy → Privacy → Calendars. Enable CalendarCascade and choose <strong>Refresh</strong> in the app.</p>
-  <p>If macOS still reports access as denied, choose <strong>Reset Calendar Permission…</strong> and confirm. This asks macOS to clear the saved decision for CalendarCascade only. You choose whether to grant access. Return to the app and select <strong>Refresh</strong> to request access again when macOS permits. Reopen the app if prompted.</p>
+  <h2 id="mac-setup" tabindex="-1">Getting started on Mac</h2>
+  <p>CalendarCascade works with Apple Calendar on macOS 12 Monterey and later. You can use iCloud, Google, Microsoft, Exchange, subscribed and local calendars.</p>
+  <ol>
+    <li>Open <strong>Calendar</strong> on your Mac. Look for a familiar upcoming event. If the account is missing, choose <strong>Accounts</strong> in CalendarCascade, add it in <strong>Internet Accounts</strong> and enable Calendars.</li>
+    <li>Open CalendarCascade. When macOS asks for Calendar access, choose <strong>Allow Full Access</strong> or <strong>Allow</strong> to show your events.</li>
+    <li>Tick the calendars you want in the sidebar. Choose <strong>Refresh</strong>, then <strong>Today</strong>. Select an event to check its time and calendar.</li>
+  </ol>
+  <p>Still waiting for an event? <a href="#mac-missing">Check the date and filters</a> or <a href="#guide">choose another topic</a>.</p>
 
-  <h2>Choose calendars and adjust the timeline on Mac</h2>
+  <h2 id="access" tabindex="-1">Restore Mac Calendar access</h2>
+  <ol>
+    <li>Choose <strong>Open Calendar Privacy Settings</strong> in the app, or open System Settings → Privacy &amp; Security → Calendars. On Monterey, use System Preferences → Security &amp; Privacy → Privacy → Calendars.</li>
+    <li>Enable CalendarCascade. If you see a choice, select <strong>Full Access</strong> so the app can read your events. Return to CalendarCascade and choose <strong>Refresh</strong>.</li>
+    <li>If access is still denied and <strong>Reset Calendar Permission…</strong> is available, you can choose it and confirm <strong>Reset Permission</strong>. This asks macOS to clear the saved Calendar decision for CalendarCascade only.</li>
+    <li>Choose <strong>Refresh</strong> again. You decide whether to grant access if macOS asks. Reopen the app if prompted. If your organisation manages this setting, ask your administrator for help.</li>
+  </ol>
+  <p><a href="#guide">Choose another topic</a></p>
+
+  <h2 id="display" tabindex="-1">Adjust the Mac timeline</h2>
   <p>Use the sidebar checkboxes to show or hide individual calendars. Your choices are saved for next time. Under <strong>Display</strong>, turn on countdowns, choose the minimum free-time gap and adjust row contrast. Use <strong>Today</strong> to jump to the current or next event, or <strong>Previous</strong> to return to a recent one.</p>
+  <p><a href="#guide">Choose another topic</a></p>
 
-  <h2>Include dated Reminders on Mac</h2>
-  <p>Reminders are optional and use a separate macOS permission. In the sidebar, turn on <strong>Include Dated Reminders</strong> to request access. CalendarCascade shows incomplete reminders with a due date. Undated tasks stay in Reminders. Your free time is calculated from busy events.</p>
+  <h2 id="reminders" tabindex="-1">Include dated Reminders on Mac</h2>
+  <ol>
+    <li>In the sidebar, turn on <strong>Include Dated Reminders</strong>. Grant the separate Reminders permission if you want tasks on your timeline. Calendar events work independently.</li>
+    <li>If you previously declined, follow the <a href="#access">Mac privacy settings path</a> and choose <strong>Reminders</strong> instead of Calendars. Enable CalendarCascade, then check the sidebar switch again.</li>
+    <li>In Reminders, check that the task is incomplete and has a due date. Choose <strong>Refresh</strong> in CalendarCascade. Overdue tasks stay visible until completed and leave your free time available.</li>
+  </ol>
+  <p><a href="#guide">Choose another topic</a></p>
 
   <h2 id="widgets">Add and configure a Mac widget</h2>
   <p>On macOS 14 and later, Control-click the desktop, choose <strong>Edit Widgets</strong> and search for CalendarCascade. Add your preferred widget. Use its settings to choose a calendar or adjust contrast where available. macOS 12 and 13 support the standard CalendarCascade widgets through Notification Centre.</p>
   <p>Choose <strong>Refresh</strong> in CalendarCascade to save a fresh copy of the timeline. In the sidebar, <strong>Refresh Widgets in Background</strong> lets widgets read updates with your existing permissions, even when the app is closed. macOS schedules those updates. Turn on <strong>Show Data Freshness</strong> to see the age of the displayed information.</p>
 
-  <h2>Find a missing event on Mac</h2>
+  <p>If the widget looks out of date, <a href="#mac-missing">check the event in the app first</a>. You can also <a href="#guide">choose another topic</a>.</p>
+
+  <h2 id="mac-missing" tabindex="-1">Find a missing event on Mac</h2>
   <ul>
-    <li>Make sure its calendar is enabled in the sidebar.</li>
-    <li>Check the display options for hidden all-day events or past events.</li>
-    <li>The timeline looks up to 12 months ahead. Check the date and the account in Apple Calendar.</li>
+    <li>Look for the event in Apple Calendar. If it’s missing there, <a href="#mac-setup">check the account</a>. If CalendarCascade reports access denied, <a href="#access">restore Calendar access</a>.</li>
+    <li>Tick the calendar in the sidebar and clear <strong>Hide All-Day Events</strong> under <strong>Display</strong>.</li>
+    <li>Check the date. The timeline looks up to 12 months ahead. For a recent event, turn on <strong>Keep Past Events Visible</strong> and adjust the window up to seven days.</li>
     <li>Refresh the app to prepare an updated event snapshot for the widget.</li>
     <li>On macOS 14 and later, check the widget’s calendar selection and display settings.</li>
   </ul>
 
-  <h2 id="windows-linux">Use CalendarCascade on Windows or Linux</h2>
+  <p><a href="#guide">Choose another topic</a></p>
+
+  <h2 id="windows-linux" tabindex="-1">Use CalendarCascade on Windows or Linux</h2>
   <p><strong>Windows</strong> is available from the <a href="https://apps.microsoft.com/detail/9p4zj839mb6n">Microsoft Store</a>. <strong>Linux</strong> is available as a Snap for x86-64 (AMD64) and ARM64 from <a href="https://snapcraft.io/calendarcascade">Snapcraft</a>. Both editions import local iCalendar (.ics) exports that you select.</p>
-  <p>Choose <strong>Add calendar file</strong> to import one or more exports. Show or hide each source in the sidebar, or hide all-day, monthly recurring and yearly recurring events. Select an event to read its details.</p>
-  <p>CalendarCascade keeps a local copy of each import. When your schedule changes, export a fresh .ics file and choose <strong>Add calendar file</strong> again. Once you see the updated dates, remove the older copy from the sidebar. Your original file stays in place.</p>
-  <p>Choose <strong>Accounts</strong> to open your computer’s account settings or see where to find them.</p>
+  <ol>
+    <li>In your calendar service, export the calendar you want in <strong>iCalendar (.ics)</strong> format. If the download is a ZIP archive, extract it first.</li>
+    <li>In CalendarCascade, choose <strong>Add calendar file</strong> and select the .ics file on your computer. The app keeps a private local copy of each import.</li>
+    <li>Tick the source in the sidebar. Select a familiar event to check the details in your time zone.</li>
+  </ol>
+  <p><a href="#file-missing">Timeline still empty?</a> Check the import and filters or <a href="#guide">choose another topic</a>.</p>
+
+  <h2 id="file-missing" tabindex="-1">Find missing events on Windows or Linux</h2>
+  <ol>
+    <li>If the sidebar has no calendars or the file was rejected, <a href="#windows-linux">export and add a fresh .ics file</a>. Check that you exported the calendar containing the event.</li>
+    <li>Tick its source. Under <strong>Hide</strong>, clear <strong>All-day events</strong>, <strong>Monthly recurring</strong> and <strong>Yearly recurring</strong> to show all three types.</li>
+    <li>Choose <strong>Refresh</strong>. Check for an event within the past seven days or the next 12 months. The timeline uses your computer’s time zone.</li>
+  </ol>
+  <p>If a recent change is missing, <a href="#file-refresh">update the import</a> or <a href="#guide">choose another topic</a>.</p>
+
+  <h2 id="file-refresh" tabindex="-1">Update a Windows or Linux import</h2>
+  <p><strong>Refresh</strong> rereads the app’s private copy. Changes to your online calendar or the original file need a new import.</p>
+  <ol>
+    <li>Export an updated .ics file and choose <strong>Add calendar file</strong> again. An identical file reuses the existing import.</li>
+    <li>If you see two copies, untick the older one. Check the new dates before removing anything.</li>
+    <li>Choose <strong>Remove</strong> beside the older source once you have confirmed the changes. This removes the app’s copy and leaves your original export in place.</li>
+  </ol>
+  <p><a href="#guide">Choose another topic</a></p>
+
+  <h2 id="accounts" tabindex="-1">Manage Windows or Linux accounts</h2>
+  <p>Choose <strong>Accounts</strong> to open your computer’s account settings or see where to find them. On Windows, look under <strong>Settings → Accounts</strong>. On GNOME or KDE, look for <strong>Online Accounts</strong> in settings.</p>
+  <p>Sign in through your operating system or calendar service. To see events in CalendarCascade, <a href="#windows-linux">import an .ics export</a> from that service. Account settings alone do not sync the timeline.</p>
+  <p><a href="#guide">Choose another topic</a></p>
   <p>Read the <a href="privacy.html#windows-linux">privacy details for Windows and Linux</a>.</p>
 
   <h2>Privacy and diagnostics</h2>
   <p>On Mac, your calendar and event contents stay on your Mac. Optional usage and crash diagnostics are off by default; you can choose whether to share them in CalendarCascade’s <strong>Privacy</strong> settings. The reports cover app usage and reliability. Calendar events and account names stay out of reports. Read the <a href="privacy.html">privacy policy</a> for details.</p>
   <p>The Microsoft Store and Snapcraft editions read your selected .ics files locally and do not include the Mac app’s optional usage and crash diagnostics.</p>
 
-  <h2>Contact support</h2>
-  <p>Email <a href="mailto:jaredreabow@gmail.com">jaredreabow@gmail.com</a>. Include your operating system (macOS, Windows or Linux), the app version and what happened.</p>
+  <h2 id="contact" tabindex="-1">Contact support</h2>
+  <p>Email <a href="mailto:jaredreabow@gmail.com">jaredreabow@gmail.com</a>. Include your operating system (macOS, Windows or Linux), the app version and what happened. Keep event details, calendar files and passwords private.</p>
+  <p><a href="#guide">Choose another topic</a></p>
 </main>
   <footer class="wrap foot">
     <a class="brand" href="./"><img width="30" height="30" src="assets/brand/calendarcascade.png" alt="">CalendarCascade</a>

@@ -50,6 +50,8 @@ async function check_page(page, file, audit) {
   }
   for (const width of sizes) {
     await page.setViewportSize({width, height:width < 800 ? 830 : 900});
+    // WebKit can retain the previous fieldset legend width until its first paint.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const problems = await page.evaluate(() => {
       const errors = [];
       const width = document.documentElement.clientWidth;
@@ -85,6 +87,52 @@ async function check_page(page, file, audit) {
   });
   assert.deepEqual(broken, []);
   if (audit) await check_accessibility(page);
+}
+
+// Exercise the native platform picker and fragment navigation, including when
+// the browser has scripting disabled. macOS WebKit uses Option-Tab for links.
+async function check_support(page, engine, audit) {
+  const guide = page.locator('#guide');
+  const choices = guide.getByRole('radio');
+  assert.equal(await choices.count(), 3);
+  assert.ok(await page.locator('#mac').isChecked());
+  assert.equal(await guide.getByRole('link').count(), 7);
+  await page.locator('#mac').focus();
+  for (const id of ['windows','linux']) {
+    await page.keyboard.press('ArrowRight');
+    assert.ok(await page.locator('#' + id).isChecked());
+    assert.equal(await guide.getByRole('link').count(), 5);
+    const account = await guide.locator('[href="#accounts"]').innerText();
+    assert.equal(account.toLowerCase(), 'find my ' + id + ' accounts');
+    assert.equal(await guide.locator('[href="#widgets"]').isVisible(), false);
+    if (audit && id === 'windows') await check_accessibility(page);
+  }
+  const tab = engine === webkit && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(tab);
+  assert.ok(await guide.locator('[href="#windows-linux"]').evaluate(a => a === document.activeElement));
+  await page.keyboard.press('Enter');
+  await page.waitForURL('**/support.html#windows-linux');
+  assert.ok(await page.locator('#windows-linux').evaluate(h => h === document.activeElement &&
+    h.getBoundingClientRect().top >= document.querySelector('.top').getBoundingClientRect().bottom));
+  await page.locator('#windows-linux ~ p a[href="#guide"]').first().click();
+  await page.waitForURL('**/support.html#guide');
+  assert.ok(await page.locator('#linux').isChecked(), 'Topic navigation should preserve platform');
+  for (const [platform,topics] of [
+    ['windows',['windows-linux','file-missing','file-refresh','accounts']],
+    ['mac',['mac-setup','access','mac-missing','display','reminders','widgets','contact']]
+  ]) {
+    await guide.locator('label[for="'+platform+'"]').click();
+    for (const id of topics) {
+      await guide.locator('[href="#'+id+'"]').click();
+      await page.waitForURL('**/support.html#'+id);
+      const heading = page.locator('h2#'+id);
+      assert.ok(await heading.evaluate(h => h.getBoundingClientRect().top >=
+        document.querySelector('.top').getBoundingClientRect().bottom &&
+        h.getBoundingClientRect().bottom <= window.innerHeight), 'Visible answer for ' + id);
+    }
+  }
+  assert.match(await page.locator('#file-refresh + p').innerText(), /Refresh.*private copy.*new import/);
+  assert.equal(await page.locator('input[type="file"], form').count(), 0);
 }
 
 async function check_tour(page, audit) {
@@ -146,18 +194,22 @@ async function check_browser(engine) {
     page.on('response', r => { if (r.status() >= 400) errors.push(r.url()+' '+r.status()); });
     page.on('request', r=>requests.push(r.url()));
     const audit = engine === chromium;
-    for (const file of ['support.html', 'privacy.html', '']) await check_page(page,file,audit);
+    await check_page(page,'support.html',audit);
+    await check_support(page,engine,audit);
+    for (const file of ['privacy.html', '']) await check_page(page,file,audit);
     assert.ok(!requests.some(u => u.endsWith('.mp4')), 'The movie should load on demand');
     await check_tour(page,audit);
     assert.deepEqual(errors, []);
     const plain = await browser.newPage({javaScriptEnabled:false, viewport:{width:375,height:800}});
+    await plain.goto(new URL('support.html',base).href);
+    await check_support(plain,engine,false);
     await plain.goto(base.href);
     assert.equal(await plain.locator('a[data-scene]').count(), 3);
     assert.equal(await plain.locator('[data-watch]').getAttribute('href'),'assets/screens/tour.mp4');
     assert.equal(await plain.locator('a.badge').first().getAttribute('href'),store);
     assert.equal(await plain.locator('#desktop a[href="'+windowsStore+'"]').count(), 1);
     assert.equal(await plain.locator('#desktop a[href="'+linuxStore+'"]').count(), 1);
-    reports.push(engine.name()+' passed layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+    reports.push(engine.name()+' passed support shortcuts and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
   } finally { await browser.close(); }
 }
 

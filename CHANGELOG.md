@@ -2,6 +2,10 @@
 
 ## 29 December 2026
 
+- Choose Mac, Windows or Linux on the support page to jump to setup and troubleshooting steps, even with JavaScript disabled.
+- Find missing events, restore Mac Calendar access, add dated reminders and check widget updates.
+- Learn when Windows and Linux need a fresh .ics export and how to check a replacement before removing an older copy.
+
 - Listed both x86-64 and ARM64 Linux downloads on the product, support and privacy pages.
 - Added an expandable Linux timeline with seven sample events beside the Windows and Linux introduction.
 

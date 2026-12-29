@@ -25,3 +25,9 @@ The Windows and Linux section now includes the 1440 × 940 CalendarCascade 1.0.9
 ## 29 December 2026 · Linux architecture support
 
 The Snap Store now serves CalendarCascade 1.0.9 on AMD64 revision 7 and ARM64 revision 6. Both public downloads matched their publisher digests. The product, support and privacy pages name both architectures and use the same store listing. Local Chromium and WebKit checks passed at 14 widths, including the full 22-second tour, image zoom and keyboard navigation. Chromium also passed the accessibility scan.
+
+## 29 December 2026 UTC · Guided setup and recovery
+
+Added a keyboard-accessible computer picker above the full support article. The shortcuts lead to Mac Calendar, Reminders and widget help or local Windows and Linux imports, including empty timelines, filters, account settings and safe replacement of an older export. The existing links remain available and the guide works without JavaScript or file uploads.
+
+Checked the instructions against Mac 1.0.8 and desktop 1.0.9 source. Local headless Chromium and WebKit passed the 14-width layout suite, script-free and scripted keyboard navigation, storefront link checks and complete 22-second tour. Chromium passed the accessibility scans. WebKit initially measured a stale legend width during resizing. Shortened the prompt and let the layout paint before measuring.

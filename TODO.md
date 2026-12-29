@@ -5,6 +5,7 @@
 - [x] Show the verified Linux desktop screenshot and test its native size, zoom and layout alongside both store links.
 - [x] Render the product views with fictional events and inspect the video.
 - [x] Add the sample timeline, zoomable pictures and text walkthrough.
+- [x] Guide Mac, Windows and Linux users through setup and missing events with keyboard-accessible, script-free shortcuts.
 - [x] Keep the support and privacy links used by the App Store.
 - [x] Check layout, accessibility, controls and full video playback locally.
 
