@@ -35,3 +35,9 @@ Checked the instructions against Mac 1.0.8 and desktop 1.0.9 source. Local headl
 ## 29 December 2026 UTC · Platform-specific support links
 
 Selecting Windows or Linux now switches the top download link to that computer’s Store and brings the import steps directly below the picker. A link to a Mac answer keeps that answer available. Local Chromium and WebKit checks verified the selected Store destination, keyboard behaviour and narrow layouts with browser scripting enabled and disabled. Chromium passed the accessibility scans.
+
+## 29 December 2026 UTC · Local report help
+
+Added a shared support shortcut for the optional CalendarCascade 1.0.13 report. The guide explains how to check Mac timeline filters, recover unreadable Windows or Linux imports and review the text before sharing selected lines. Older versions link to the existing troubleshooting steps. The Mac access guide clarifies what a permission reset does and when to reopen the app.
+
+Checked the labels and examples against the Swift and desktop source. The local Chromium and WebKit suite passed at 14 widths, including report navigation with scripting enabled and disabled, Store link checks and the complete 22-second tour. Chromium passed the accessibility scans.

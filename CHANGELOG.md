@@ -2,6 +2,7 @@
 
 ## 29 December 2026
 
+- Learn how to read the optional CalendarCascade 1.0.13 local report, recover hidden events or unreadable imports and share only the details support needs.
 - Choose Mac, Windows or Linux on the support page to jump to setup and troubleshooting steps, even with JavaScript disabled.
 - The support page now shows the Store link and setup steps for the selected computer.
 - Find missing events, restore Mac Calendar access, add dated reminders and check widget updates.

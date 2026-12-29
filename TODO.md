@@ -7,6 +7,7 @@
 - [x] Add the sample timeline, zoomable pictures and text walkthrough.
 - [x] Guide Mac, Windows and Linux users through setup and missing events with keyboard-accessible, script-free shortcuts.
 - [x] Match the top Store link and first setup steps to the computer selection, preserving bookmarked Mac answers.
+- [x] Explain the optional 1.0.13 local report and private support sharing on all three platforms, with links to help for older versions.
 - [x] Keep the support and privacy links used by the App Store.
 - [x] Check layout, accessibility, controls and full video playback locally.
 

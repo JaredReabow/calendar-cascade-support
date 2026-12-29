@@ -116,7 +116,7 @@ async function check_support(page, engine, audit) {
   assert.equal(await choices.count(), 3);
   assert.ok(await page.locator('#mac').isChecked());
   await check_platform(page, 'mac');
-  assert.equal(await guide.getByRole('link').count(), 7);
+  assert.equal(await guide.getByRole('link').count(), 8);
   await page.locator('#mac').focus();
   for (const id of ['windows','linux']) {
     await page.keyboard.press('ArrowRight');
@@ -127,7 +127,7 @@ async function check_support(page, engine, audit) {
       await check_platform(page, id);
     }
     await page.setViewportSize(initial);
-    assert.equal(await guide.getByRole('link').count(), 5);
+    assert.equal(await guide.getByRole('link').count(), 6);
     const account = await guide.locator('[href="#accounts"]').innerText();
     assert.equal(account.toLowerCase(), 'find my ' + id + ' accounts');
     assert.equal(await guide.locator('[href="#widgets"]').isVisible(), false);
@@ -147,8 +147,9 @@ async function check_support(page, engine, audit) {
   assert.ok(await page.locator('#widgets').isVisible(), 'Bookmarked Mac answers stay readable');
   await page.goto(new URL('support.html#guide',base).href);
   for (const [platform,topics] of [
-    ['windows',['windows-linux','file-missing','file-refresh','accounts']],
-    ['mac',['mac-setup','access','mac-missing','display','reminders','widgets','contact']]
+    ['linux',['local-report']],
+    ['windows',['windows-linux','file-missing','file-refresh','accounts','local-report']],
+    ['mac',['mac-setup','access','mac-missing','display','reminders','widgets','local-report','contact']]
   ]) {
     await guide.locator('label[for="'+platform+'"]').click();
     await check_platform(page, platform);
@@ -162,6 +163,16 @@ async function check_support(page, engine, audit) {
     }
   }
   assert.match(await page.locator('#file-refresh + p').innerText(), /Refresh.*private copy.*new import/);
+  // Both routes must stay discoverable on older versions without a report.
+  const intro = page.locator('#local-report + p');
+  assert.match(await intro.innerText(), /1\.0\.13.*optional report.*older versions/);
+  assert.deepEqual(await intro.locator('a').evaluateAll(links => links.map(a => a.hash)),
+    ['#mac-missing', '#file-missing']);
+  const examples = page.locator('#local-report + p + ul > li');
+  assert.match(await examples.first().innerText(), /Mac.*Setup.*Report.*Items are hidden by filters.*Hide All-Day Events/);
+  assert.match(await examples.last().innerText(), /Windows and Linux.*Setup and local checks.*Local diagnostic summary.*No readable copies.*Refresh.*\.ics export before.*remove/);
+  assert.match(await page.locator('#local-report + p + ul + p').innerText(),
+    /Review.*Copy Report.*Copy summary.*clipboard.*Nothing is sent.*only the relevant lines.*event details.*calendar files.*passwords/);
   assert.equal(await page.locator('input[type="file"], form').count(), 0);
 }
 
@@ -239,7 +250,7 @@ async function check_browser(engine) {
     assert.equal(await plain.locator('a.badge').first().getAttribute('href'),store);
     assert.equal(await plain.locator('#desktop a[href="'+windowsStore+'"]').count(), 1);
     assert.equal(await plain.locator('#desktop a[href="'+linuxStore+'"]').count(), 1);
-    reports.push(engine.name()+' passed support shortcuts and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+    reports.push(engine.name()+' passed support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
   } finally { await browser.close(); }
 }
 

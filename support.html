@@ -51,7 +51,7 @@
         <a href="#accounts">Find my <span class="windows-name">Windows</span><span class="linux-name">Linux</span> accounts</a>
       </div>
     </fieldset>
-    <a href="#contact">Contact support</a>
+    <a href="#local-report">Local report</a> <span aria-hidden="true">·</span> <a href="#contact">Contact support</a>
   </nav>
 
   <div class="mac-reference">
@@ -68,8 +68,8 @@
   <ol>
     <li>Choose <strong>Open Calendar Privacy Settings</strong> in the app, or open System Settings → Privacy &amp; Security → Calendars. On Monterey, use System Preferences → Security &amp; Privacy → Privacy → Calendars.</li>
     <li>Enable CalendarCascade. If you see a choice, select <strong>Full Access</strong> so the app can read your events. Return to CalendarCascade and choose <strong>Refresh</strong>.</li>
-    <li>If access is still denied and <strong>Reset Calendar Permission…</strong> is available, you can choose it and confirm <strong>Reset Permission</strong>. This asks macOS to clear the saved Calendar decision for CalendarCascade only.</li>
-    <li>Choose <strong>Refresh</strong> again. You decide whether to grant access if macOS asks. Reopen the app if prompted. If your organisation manages this setting, ask your administrator for help.</li>
+    <li>If your organisation manages this setting, ask your administrator for help. Otherwise, if access is still denied and <strong>Reset Calendar Permission…</strong> is available, you can choose it and confirm <strong>Reset Permission</strong>. This asks macOS to clear the saved Calendar decision for CalendarCascade only. A reset does not grant access.</li>
+    <li>Choose <strong>Refresh</strong> again in the main window. You decide whether to grant access if macOS asks. Reopen the app only if macOS prompts you to do so.</li>
   </ol>
   <p><a href="#guide">Choose another topic</a></p>
 
@@ -134,6 +134,15 @@
   <p>Sign in through your operating system or calendar service. To see events in CalendarCascade, <a href="#windows-linux">import an .ics export</a> from that service. Account settings alone do not sync the timeline.</p>
   <p><a href="#guide">Choose another topic</a></p>
   <p>Read the <a href="privacy.html#windows-linux">privacy details for Windows and Linux</a>.</p>
+
+  <h2 id="local-report" tabindex="-1">Read your local report</h2>
+  <p>If you’re using CalendarCascade 1.0.13, the optional report can help explain an empty timeline. On older versions, use the steps for <a href="#mac-missing">Mac</a> or <a href="#file-missing">Windows and Linux</a>.</p>
+  <ul>
+    <li><strong>Mac</strong> — Choose <strong>Setup</strong> in the toolbar, then <strong>Report</strong>. If the <strong>Timeline</strong> line says <strong>Items are hidden by filters</strong>, choose <strong>Done</strong>, tick the calendar in the sidebar and clear <strong>Hide All-Day Events</strong> under <strong>Display</strong>.</li>
+    <li><strong>Windows and Linux</strong> — Choose <strong>Setup and local checks</strong> in the sidebar. Look under <strong>Local diagnostic summary</strong>. If you see <strong>No readable copies</strong>, the app couldn’t read any saved imports. Check access to app storage and choose <strong>Refresh</strong>. If that fails, make sure you have a working .ics export before you remove the unavailable copy and <a href="#windows-linux">add the export again</a>.</li>
+  </ul>
+  <p>Review the text first. <strong>Copy Report</strong> on Mac and <strong>Copy summary</strong> on Windows and Linux put it on your clipboard. Nothing is sent to support automatically. If you <a href="#contact">email support</a>, paste only the relevant lines. Leave out names, event details, screenshots, calendar files and passwords.</p>
+  <p><a href="#guide">Choose another topic</a></p>
 
   <h2>Privacy and diagnostics</h2>
   <p>On Mac, your calendar and event contents stay on your Mac. Optional usage and crash diagnostics are off by default; you can choose whether to share them in CalendarCascade’s <strong>Privacy</strong> settings. The reports cover app usage and reliability. Calendar events and account names stay out of reports. Read the <a href="privacy.html">privacy policy</a> for details.</p>
