@@ -312,8 +312,22 @@ dialog summary { padding-block: .9rem }
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
 }
 
-/* Support shortcuts use native keyboard and selection behaviour. Only the
-   shortcut list changes, so a bookmarked answer always remains available. */
+/* Keep the native picker usable without scripts. A linked Mac answer takes
+   precedence over the platform filter, including when navigating back. */
+.get-windows, .get-linux { display: none }
+body:has(#windows:checked, #linux:checked) .get-mac,
+#guide:has(#windows:checked, #linux:checked) ~ .mac-reference:not(:has(:target)) { display: none }
+body:has(#windows:checked) .get-windows, body:has(#linux:checked) .get-linux { display: flex }
+@media (max-width: 870px) {
+  body:has(#guide) .nav-links a:not(:last-child) { display: none }
+}
+@media (max-width: 465px) {
+  body:has(#windows:checked, #linux:checked) .nav-links { display: none }
+  body:has(#windows:checked, #linux:checked) .get { margin-left: auto }
+  .get-windows svg { display: none }
+  .get-windows { padding-inline: .48rem }
+}
+
 #guide { padding: clamp(1rem, 3vw, 2rem); background: white; border: 1px solid var(--line); border-radius: 1.4rem; box-shadow: 0 12px 34px #11274709 }
 #guide fieldset { padding: 0; margin: 0; min-width: 0; border: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem }
 #guide legend { padding: 0; margin: 0 0 1rem; font-size: 1.25rem; letter-spacing: -.025em; font-weight: 700; line-height: 1.3 }

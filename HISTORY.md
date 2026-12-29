@@ -31,3 +31,7 @@ The Snap Store now serves CalendarCascade 1.0.9 on AMD64 revision 7 and ARM64 re
 Added a keyboard-accessible computer picker above the full support article. The shortcuts lead to Mac Calendar, Reminders and widget help or local Windows and Linux imports, including empty timelines, filters, account settings and safe replacement of an older export. The existing links remain available and the guide works without JavaScript or file uploads.
 
 Checked the instructions against Mac 1.0.8 and desktop 1.0.9 source. Local headless Chromium and WebKit passed the 14-width layout suite, script-free and scripted keyboard navigation, storefront link checks and complete 22-second tour. Chromium passed the accessibility scans. WebKit initially measured a stale legend width during resizing. Shortened the prompt and let the layout paint before measuring.
+
+## 29 December 2026 UTC · Platform-specific support links
+
+Selecting Windows or Linux now switches the top download link to that computer’s Store and brings the import steps directly below the picker. A link to a Mac answer keeps that answer available. Local Chromium and WebKit checks verified the selected Store destination, keyboard behaviour and narrow layouts with browser scripting enabled and disabled. Chromium passed the accessibility scans.

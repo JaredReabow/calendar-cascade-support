@@ -3,6 +3,7 @@
 ## 29 December 2026
 
 - Choose Mac, Windows or Linux on the support page to jump to setup and troubleshooting steps, even with JavaScript disabled.
+- The support page now shows the Store link and setup steps for the selected computer.
 - Find missing events, restore Mac Calendar access, add dated reminders and check widget updates.
 - Learn when Windows and Linux need a fresh .ics export and how to check a replacement before removing an older copy.
 

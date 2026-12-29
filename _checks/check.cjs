@@ -29,7 +29,7 @@ async function check_page(page, file, audit) {
   assert.equal(response.status(), 200, file);
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator('h1').count(), 1);
-  assert.equal(await page.locator('a.get').getAttribute('href'), store);
+  assert.equal(await page.locator('a.get:visible').getAttribute('href'), store);
   if (file === '' || file === 'support.html') {
     const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(a => a.getAttribute('href')));
     for (const expected of [windowsStore,linuxStore]) {
@@ -89,6 +89,25 @@ async function check_page(page, file, audit) {
   if (audit) await check_accessibility(page);
 }
 
+// Check the active header link and the first reference heading together. Never
+// follow a purchase link as part of these offline checks.
+async function check_platform(page, id) {
+  const storeLink = page.locator('header a.get:visible');
+  assert.equal(await storeLink.count(), 1);
+  assert.equal(await storeLink.getAttribute('href'), {mac:store, windows:windowsStore, linux:linuxStore}[id]);
+  assert.equal((await storeLink.innerText()).trim().toLowerCase(), 'get for ' + id);
+  assert.equal(await page.locator('main h2:visible').first().getAttribute('id'),
+    id === 'mac' ? 'mac-setup' : 'windows-linux');
+  assert.ok(await storeLink.evaluate(link => {
+    const box = link.getBoundingClientRect();
+    const brand = document.querySelector('.top .brand').getBoundingClientRect();
+    const range = document.createRange();
+    range.selectNodeContents(link.firstChild);
+    return range.getClientRects().length === 1 && brand.right < box.left &&
+      box.right <= innerWidth && document.documentElement.scrollWidth <= innerWidth + 1;
+  }), 'Store link must fit for ' + id + ' at ' + page.viewportSize().width);
+}
+
 // Exercise the native platform picker and fragment navigation, including when
 // the browser has scripting disabled. macOS WebKit uses Option-Tab for links.
 async function check_support(page, engine, audit) {
@@ -96,11 +115,18 @@ async function check_support(page, engine, audit) {
   const choices = guide.getByRole('radio');
   assert.equal(await choices.count(), 3);
   assert.ok(await page.locator('#mac').isChecked());
+  await check_platform(page, 'mac');
   assert.equal(await guide.getByRole('link').count(), 7);
   await page.locator('#mac').focus();
   for (const id of ['windows','linux']) {
     await page.keyboard.press('ArrowRight');
     assert.ok(await page.locator('#' + id).isChecked());
+    const initial = page.viewportSize();
+    for (const width of sizes) {
+      await page.setViewportSize({width, height:initial.height});
+      await check_platform(page, id);
+    }
+    await page.setViewportSize(initial);
     assert.equal(await guide.getByRole('link').count(), 5);
     const account = await guide.locator('[href="#accounts"]').innerText();
     assert.equal(account.toLowerCase(), 'find my ' + id + ' accounts');
@@ -117,11 +143,15 @@ async function check_support(page, engine, audit) {
   await page.locator('#windows-linux ~ p a[href="#guide"]').first().click();
   await page.waitForURL('**/support.html#guide');
   assert.ok(await page.locator('#linux').isChecked(), 'Topic navigation should preserve platform');
+  await page.goto(new URL('support.html#widgets',base).href);
+  assert.ok(await page.locator('#widgets').isVisible(), 'Bookmarked Mac answers stay readable');
+  await page.goto(new URL('support.html#guide',base).href);
   for (const [platform,topics] of [
     ['windows',['windows-linux','file-missing','file-refresh','accounts']],
     ['mac',['mac-setup','access','mac-missing','display','reminders','widgets','contact']]
   ]) {
     await guide.locator('label[for="'+platform+'"]').click();
+    await check_platform(page, platform);
     for (const id of topics) {
       await guide.locator('[href="#'+id+'"]').click();
       await page.waitForURL('**/support.html#'+id);
