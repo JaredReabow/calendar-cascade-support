@@ -72,6 +72,9 @@ p { color: var(--body); font-size: clamp(1.05rem, 1.28vw, 1.18rem); line-height:
 .watch svg { height: 1.88rem; width: 1.88rem }
 .watch path { stroke-width: 1.4; fill: currentColor }
 .watch span { font-size: .86em; font-weight: 540; color: #4a5e77 }
+.desktop-jump { margin-top: .5rem; min-height: 44px; font-size: .95rem }
+.desktop-jump:hover, .desktop-jump:focus-visible { text-decoration: underline; text-underline-offset: .25rem }
+.desktop-jump:hover span { transform: translateY(2px) }
 .product { width: 102%; justify-self: start; transform: translateY(1.1vw) }
 .window { display: block; position: relative; overflow: hidden; border: 1px solid #ffffffeb; border-radius: clamp(12px, 1.22vw, 20px); background: #f9fafc; box-shadow: 0 1px 3px #12274d38, 0 7px 20px -8px #163e7040, 0 35px 62px -22px #162e6857; cursor: zoom-in; container-type: inline-size }
 .titlebar { display: grid; place-items: center; position: relative; height: 5.8cqw; font: 620 1.92cqw/1 -apple-system, BlinkMacSystemFont, "DM Sans", sans-serif; color: #324053; letter-spacing: -.02em; border-bottom: 1px solid #172c4c1c; background: linear-gradient(white, #f1f2f4) }
@@ -121,7 +124,7 @@ p { color: var(--body); font-size: clamp(1.05rem, 1.28vw, 1.18rem); line-height:
 .desktop-preview img { width: 100%; border-radius: .8rem; box-shadow: 0 20px 38px -20px #10274a82, 0 0 0 1px #1127471c }
 .desktop-preview span { display: flex; align-items: center; justify-content: center; gap: .5rem; padding-top: .9rem; font-size: .94rem; font-weight: 700 }
 .desktop-preview:hover span, .desktop-preview:focus-visible span { text-decoration: underline; text-underline-offset: .25rem }
-.desktop-platforms { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem }
+.desktop-platforms { scroll-margin-top: 1rem; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem }
 .platform { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(1.35rem, 2.2vw, 1.85rem); border-radius: 1.25rem; color: #f4f7fc; background: linear-gradient(145deg, #172b4d, #101d33); box-shadow: 0 22px 45px -25px #10274a70 }
 .platform-label { margin: 0; color: #ffda94; font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase }
 .platform h3 { margin: .75rem 0 .65rem; color: #fff; font-size: clamp(1.28rem, 1.8vw, 1.58rem); line-height: 1.18; letter-spacing: -.035em }

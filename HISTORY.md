@@ -41,3 +41,9 @@ Selecting Windows or Linux now switches the top download link to that computerâ€
 Added a shared support shortcut for the optional CalendarCascade 1.0.13 report. The guide explains how to check Mac timeline filters, recover unreadable Windows or Linux imports and review the text before sharing selected lines. Older versions link to the existing troubleshooting steps. The Mac access guide clarifies what a permission reset does and when to reopen the app.
 
 Checked the labels and examples against the Swift and desktop source. The local Chromium and WebKit suite passed at 14 widths, including report navigation with scripting enabled and disabled, Store link checks and the complete 22-second tour. Chromium passed the accessibility scans.
+
+## 31 December 2026 UTC Â· Windows setup and desktop downloads
+
+Added a single keyboard-accessible download shortcut under the Mac badge and demo. It moves focus to the existing Windows and Linux Store cards. The Windows card describes guided setup and how to check for readable calendar imports after the release coordinator confirmed 1.0.13.0 in the Australian and US Microsoft Store listings for x64 and ARM64. The Linux card and its zoomable timeline remain unchanged.
+
+Local Chromium and WebKit checks passed at 14 widths, including keyboard navigation to both Store links with and without JavaScript, image zoom, the full 22-second video and static fallback. Chromium passed the accessibility scans. Inspected the hero and download cards at 320 and 1280 pixels. Static checks verified 123 page references and found only the existing Store and email destinations outside the site.

@@ -1,5 +1,10 @@
 # Website changelog
 
+## 31 December 2026
+
+- Jump from the opening screen to the Windows and Linux Store links, including on phones.
+- Find guided setup on Windows x64 and ARM64 and learn how the local summary can explain an empty timeline.
+
 ## 29 December 2026
 
 - Learn how to read the optional CalendarCascade 1.0.13 local report, recover hidden events or unreadable imports and share only the details support needs.

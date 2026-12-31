@@ -60,6 +60,10 @@ async function check_page(page, file, audit) {
         const rect = node.getBoundingClientRect();
         if (rect.right > width + 1 || rect.left < -1) errors.push(node.textContent.trim());
       }
+      const jump = document.querySelector('.desktop-jump')?.getBoundingClientRect();
+      if (jump && (jump.bottom + scrollY > innerHeight || jump.height < 44 || jump.height > 55)) {
+        errors.push('Desktop shortcut must fit on one line in the first screen');
+      }
       const platforms = [...document.querySelectorAll('.platform')].map(node => node.getBoundingClientRect());
       const overlaps = (a,b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
       const preview = document.querySelector('.desktop-preview')?.getBoundingClientRect();
@@ -176,6 +180,24 @@ async function check_support(page, engine, audit) {
   assert.equal(await page.locator('input[type="file"], form').count(), 0);
 }
 
+// Check the keyboard path to both stores without opening either external site.
+async function check_downloads(page, engine) {
+  const jump = page.locator('.hero').getByRole('link', {name:'Windows and Linux downloads'});
+  await jump.press('Enter');
+  await page.waitForURL('**/#downloads');
+  const group = page.getByRole('group', {name:'Windows and Linux downloads'});
+  assert.ok(await group.evaluate(el => el === document.activeElement &&
+    el.getBoundingClientRect().top >= document.querySelector('.top').getBoundingClientRect().bottom));
+  const cards = group.getByRole('article');
+  assert.match(await cards.first().innerText(), /x64 and ARM64.*Setup and local checks.*\.ics.*local summary.*read/is);
+  assert.doesNotMatch(await cards.last().innerText(), /Setup and local checks|local summary/i);
+  const tab = engine === webkit && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+  for (const url of [windowsStore, linuxStore]) {
+    await page.keyboard.press(tab);
+    assert.equal(await page.evaluate(() => document.activeElement.href), url);
+  }
+}
+
 async function check_tour(page, audit) {
   for (const [scene,file] of [['plans','plain'],['time','counts'],['gap','free']]) {
     const control = page.locator('[data-scene="'+scene+'"]');
@@ -239,6 +261,7 @@ async function check_browser(engine) {
     await check_support(page,engine,audit);
     for (const file of ['privacy.html', '']) await check_page(page,file,audit);
     assert.ok(!requests.some(u => u.endsWith('.mp4')), 'The movie should load on demand');
+    await check_downloads(page,engine);
     await check_tour(page,audit);
     assert.deepEqual(errors, []);
     const plain = await browser.newPage({javaScriptEnabled:false, viewport:{width:375,height:800}});
@@ -250,7 +273,8 @@ async function check_browser(engine) {
     assert.equal(await plain.locator('a.badge').first().getAttribute('href'),store);
     assert.equal(await plain.locator('#desktop a[href="'+windowsStore+'"]').count(), 1);
     assert.equal(await plain.locator('#desktop a[href="'+linuxStore+'"]').count(), 1);
-    reports.push(engine.name()+' passed support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+    await check_downloads(plain,engine);
+    reports.push(engine.name()+' passed the desktop download shortcut, Windows setup copy, support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
   } finally { await browser.close(); }
 }
 
