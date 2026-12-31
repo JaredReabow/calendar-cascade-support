@@ -12,6 +12,16 @@
   font-weight: 400;
   font-display: swap;
 }
+/* The system italic faces are wider than Instrument Serif. Match the hero
+   line while it loads, and allow reflow if the reader enlarges the text. */
+@font-face {
+  font-family: "Headline fallback";
+  src: local("Georgia Italic"), local("Georgia-Italic"), local("Times New Roman Italic"),
+       local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic");
+  font-style: italic;
+  size-adjust: 82%;
+}
+#headline em { font-family: "Instrument Serif", "Headline fallback", Times, serif; white-space: normal }
 :root {
   --ink: #112747;
   --body: #394e6b;

@@ -10,6 +10,7 @@
 - [x] Explain the optional 1.0.13 local report and private support sharing on all three platforms, with links to help for older versions.
 - [x] Keep the support and privacy links used by the App Store.
 - [x] Check layout, accessibility, controls and full video playback locally.
+- [x] Keep the opening heading together if web fonts fail and allow reflow when readers enlarge the text.
 - [x] Make the existing Windows and Linux Store links reachable by keyboard from the opening screen on mobile and desktop.
 - [x] Highlight guided setup and the local summary on the Windows card for the x64 and ARM64 release.
 - [ ] Update the Linux card once the matching setup and local summary features are confirmed in the Snap Store.

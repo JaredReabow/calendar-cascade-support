@@ -2,6 +2,7 @@
 
 ## 31 December 2026
 
+- Keep the opening heading on two lines when web fonts are unavailable and let it reflow for larger text.
 - Jump from the opening screen to the Windows and Linux Store links, including on phones.
 - Find guided setup on Windows x64 and ARM64 and learn how the local summary can explain an empty timeline.
 

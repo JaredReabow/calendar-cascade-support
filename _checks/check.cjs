@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { chromium, webkit } = require('playwright');
 
 const base = new URL(process.env.SITE_URL || 'http://127.0.0.1:58783/');
-const sizes = [320, 360, 375, 390, 430, 640, 768, 801, 830, 920, 960, 1024, 1280, 1440];
+const sizes = [320, 360, 375, 390, 430, 640, 768, 801, 830, 920, 960, 1024, 1230, 1280, 1440, 1600];
 const store = 'https://apps.apple.com/app/id6768040449';
 const windowsStore = 'https://apps.microsoft.com/detail/9p4zj839mb6n';
 const linuxStore = 'https://snapcraft.io/calendarcascade';
@@ -21,6 +21,36 @@ async function check_accessibility(page) {
     return scan.violations.map(item => [item.id, item.nodes.map(n => n.target)]);
   });
   assert.deepEqual(violations, [], 'Accessibility issues on ' + page.url() + ': ' + JSON.stringify(violations));
+}
+
+// A blocked web font must not strand “in” on a line by itself. Compare the
+// rendered line count with the intended break, leaving larger text free to wrap.
+async function check_headline(page, enlarged = false) {
+  const result = await page.locator('#headline').evaluate(h => ({
+    text: h.innerText.replace(/\s+/g,' '),
+    lines: Math.round(h.clientHeight / parseFloat(getComputedStyle(h).lineHeight)),
+    overflow: h.scrollWidth - h.clientWidth
+  }));
+  assert.equal(result.text, 'Your day, in one scroll.');
+  if (!enlarged) assert.equal(result.lines, 2, 'Hero heading at ' + page.viewportSize().width);
+  assert.ok(result.overflow <= 1, 'Hero heading overflows at ' + page.viewportSize().width);
+}
+
+// Simulate font failure on a fresh page without touching the normal font cache.
+async function check_fallback(browser) {
+  const page = await browser.newPage({viewport:{width:1230,height:900}});
+  try {
+    await page.route('**/*.woff2', route => route.abort());
+    await page.goto(base.href);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 826, 951, 1230, 1600]) {
+      await page.setViewportSize({width,height:900});
+      await check_headline(page);
+    }
+    await page.setViewportSize({width:1230,height:900});
+    await page.addStyleTag({content:':root {font-size: 150%}'});
+    await check_headline(page,true);
+  } finally { await page.close(); }
 }
 
 // Verify navigation and layouts, including the App Store support and privacy URLs.
@@ -52,6 +82,7 @@ async function check_page(page, file, audit) {
     await page.setViewportSize({width, height:width < 800 ? 830 : 900});
     // WebKit can retain the previous fieldset legend width until its first paint.
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    if (file === '') await check_headline(page);
     const problems = await page.evaluate(() => {
       const errors = [];
       const width = document.documentElement.clientWidth;
@@ -274,7 +305,8 @@ async function check_browser(engine) {
     assert.equal(await plain.locator('#desktop a[href="'+windowsStore+'"]').count(), 1);
     assert.equal(await plain.locator('#desktop a[href="'+linuxStore+'"]').count(), 1);
     await check_downloads(plain,engine);
-    reports.push(engine.name()+' passed the desktop download shortcut, Windows setup copy, support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+    await check_fallback(browser);
+    reports.push(engine.name()+' passed hero typography with loaded and blocked fonts, the desktop download shortcut, Windows setup copy, support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
   } finally { await browser.close(); }
 }
 

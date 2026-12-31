@@ -47,3 +47,9 @@ Checked the labels and examples against the Swift and desktop source. The local 
 Added a single keyboard-accessible download shortcut under the Mac badge and demo. It moves focus to the existing Windows and Linux Store cards. The Windows card describes guided setup and how to check for readable calendar imports after the release coordinator confirmed 1.0.13.0 in the Australian and US Microsoft Store listings for x64 and ARM64. The Linux card and its zoomable timeline remain unchanged.
 
 Local Chromium and WebKit checks passed at 14 widths, including keyboard navigation to both Store links with and without JavaScript, image zoom, the full 22-second video and static fallback. Chromium passed the accessibility scans. Inspected the hero and download cards at 320 and 1280 pixels. Static checks verified 123 page references and found only the existing Store and email destinations outside the site.
+
+## 31 December 2026 UTC · Hero font fallback
+
+The public HTTPS page loaded both fonts and kept its two-line heading across 31 WebKit widths. The 1230-pixel WebKit file preview omitted both fonts. Blocking font requests over local HTTP reproduced the isolated “in” in WebKit and Chromium. Adjusted only the fallback face for the italic words in the opening headline and allowed them to wrap at larger text sizes.
+
+Checked 320 through 1920 pixels with both fonts available, each blocked separately and both blocked together. No heading wrapped to three lines or overflowed at normal size. The 1230-pixel WebKit file preview now shows two lines. The full local Chromium and WebKit suite passed at 16 widths, with additional blocked-font checks including 150% text, keyboard navigation, zoom and complete playback. Chromium passed the accessibility scan.
