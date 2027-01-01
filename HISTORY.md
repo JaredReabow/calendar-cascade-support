@@ -59,3 +59,9 @@ Checked 320 through 1920 pixels with both fonts available, each blocked separate
 Updated the privacy policy and support guide to explain how the random installation ID links optional usage and crash reports. Both pages describe the sharing settings and app details included in each report, what stays private and what happens to queued deliveries and receipts after opting out on Mac 1.0.8 and 1.0.9. The policy now takes effect on 1 January 2027.
 
 Checked the fields against the Mac telemetry source and the toolbar and switch labels against builds 32 and 33. Added checks for both disclosures and their link. Local headless WebKit and Chromium passed at 16 widths, including keyboard navigation with and without scripts, blocked fonts, zoom and full 22-second playback. Chromium passed the accessibility scans.
+
+## 1 January 2027 UTC · Linux setup and calendar checks
+
+Updated the Linux download card after CalendarCascade 1.0.13 reached the stable Snap Store channel for AMD64 (revision 8) and ARM64 (revision 9). Checked the setup and summary labels against the desktop app. The card explains where to import an .ics file and how to check the counts of readable calendars and visible events.
+
+Replaced the earlier check that kept these features off the Linux card. The new checks allow the platform label to appear in capitals and match the in-app labels exactly. Local headless WebKit and Chromium passed at 16 widths, including keyboard navigation with and without scripts, Store link checks, font fallback, zoom and full 22-second playback. Chromium passed the accessibility scans.

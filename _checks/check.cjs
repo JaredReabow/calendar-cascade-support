@@ -244,7 +244,9 @@ async function check_downloads(page, engine) {
     el.getBoundingClientRect().top >= document.querySelector('.top').getBoundingClientRect().bottom));
   const cards = group.getByRole('article');
   assert.match(await cards.first().innerText(), /x64 and ARM64.*Setup and local checks.*\.ics.*local summary.*read/is);
-  assert.doesNotMatch(await cards.last().innerText(), /Setup and local checks|local summary/i);
+  const linux = await cards.last().innerText();
+  assert.match(linux, /Linux · x86-64 \(AMD64\) and ARM64 Snap/i);
+  assert.match(linux, /Setup and local checks.*\.ics file.*Local diagnostic summary.*saved calendars.*read.*events.*timeline/s);
   const tab = engine === webkit && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
   for (const url of [windowsStore, linuxStore]) {
     await page.keyboard.press(tab);

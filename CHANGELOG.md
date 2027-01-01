@@ -2,6 +2,7 @@
 
 ## 1 January 2027
 
+- Find guided .ics imports on Linux and see how the Local diagnostic summary counts readable calendars and visible events.
 - Explain how the random installation ID links Mac usage and crash reports, what both reports include and where to change each sharing choice.
 - Clarify why Mac 1.0.8 and 1.0.9 may finish a delivery or show a receipt after you switch off sharing.
 
