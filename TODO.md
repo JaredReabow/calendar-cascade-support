@@ -3,6 +3,7 @@
 - [x] Verify product claims and storefront links.
 - [x] Link the verified Microsoft Store and Linux AMD64 and ARM64 Snap Store listings from the product page.
 - [x] Show the verified Linux desktop screenshot and test its native size, zoom and layout alongside both store links.
+- [x] Pair the Windows and Linux timelines and show the Windows setup step on the support page. Check full-size zoom, keyboard focus and script-free image links.
 - [x] Render the product views with fictional events and inspect the video.
 - [x] Add the sample timeline, zoomable pictures and text walkthrough.
 - [x] Guide Mac, Windows and Linux users through setup and missing events with keyboard-accessible, script-free shortcuts.

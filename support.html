@@ -10,6 +10,7 @@
   <link rel="icon" href="assets/brand/calendarcascade.png">
   <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site.css">
+  <script src="tour.js" defer></script>
 </head>
 <body class="reading">
   <a class="skip" href="#main">Skip to content</a>
@@ -114,6 +115,10 @@
     <li>Tick the source in the sidebar. Select a familiar event to check the details in your time zone.</li>
   </ol>
   <p><strong>Windows setup tip</strong> — Press <strong>F1</strong> in CalendarCascade to open <strong>Setup and local checks</strong>. If the taskbar covers <strong>Back</strong> or <strong>Next</strong> at 200% scaling, open <strong>Updates &amp; downloads</strong> in the Microsoft Store and update CalendarCascade to 1.0.14. You can also move between steps with the left and right arrow keys.</p>
+  <a class="desktop-preview" data-photo href="assets/screens/windows-setup.png">
+    <img src="assets/screens/windows-setup.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Step 2 of Windows setup shows Add calendar file on the left and the Local diagnostic summary on the right. Back and Next are at the bottom.">
+    <span>Enlarge Windows setup <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg></span>
+  </a>
   <p><a href="#file-missing">Timeline still empty?</a> Check the import and filters or <a href="#guide">choose another topic</a>.</p>
 
   <h2 id="file-missing" tabindex="-1">Find missing events on Windows or Linux</h2>
@@ -165,5 +170,10 @@
     <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy policy</a><a href="mailto:jaredreabow@gmail.com">Contact</a></nav>
     <small>© Jared Reabow</small>
   </footer>
+  <dialog id="photo" aria-labelledby="photo-title">
+    <div class="viewer-head"><h2 id="photo-title">Windows setup</h2><button type="button" id="zoom" aria-pressed="false">Zoom in</button><button type="button" data-close aria-label="Close picture">×</button></div>
+    <!-- The setup panel starts just inside the left fifth of the capture. -->
+    <div class="picture-scroll" data-zoom-left="0.19"><img alt=""></div>
+  </dialog>
 </body>
 </html>

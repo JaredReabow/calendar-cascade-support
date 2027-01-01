@@ -77,3 +77,9 @@ Checked the guidance against the recorded Windows 11 ARM64 Store upgrade to 1.0.
 Clarified how to recheck Calendar access in Mac 1.0.9 and 1.0.13. Kept the reset optional and explained how to open the toolbar tour. Separate preview guidance for Mac 1.0.14 covers choosing Later when offered, returning to the app to recheck access, using Refresh and selecting CalendarCascade Help when Command-? opens macOS Help search.
 
 Checked the steps against the Mac access guide, earlier toolbar labels and the recorded signed Mac 1.0.14 Help test. Local headless WebKit and Chromium passed at 16 widths, including version-specific Mac instructions with and without scripts, keyboard navigation, Store links, font fallback, zoom and full 22-second playback. Chromium passed the accessibility scans.
+
+## 1 January 2027 UTC · Windows timeline and setup previews
+
+Added the original 1920 × 1080 Windows 1.0.14 timeline and setup PNGs. The timelines align above their Store cards and stack on phones. The support page shows the Windows setup step beside its instructions. Both pages use the same keyboard-accessible viewer with full-size desktop zoom and direct image links when scripting is off.
+
+Compared both PNGs byte for byte with the supplied captures and verified their SHA-256 digests. All 15 external references on the two pages matched the previous version. Inspected both sections at 375 and 1280 pixels and the phone zoom views in headless WebKit. Local WebKit and Chromium passed at 16 widths, including script-free links, native-size zoom, keyboard focus return and the full 22-second tour. Chromium also passed accessibility scans.

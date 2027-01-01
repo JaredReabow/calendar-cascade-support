@@ -1,5 +1,8 @@
-// The links still open the original Mac captures and film without JavaScript.
+// Only the home page has the interactive Mac timeline.
 (() => {
+  const image = document.querySelector('#sample-image');
+  if (!image) return;
+  const status = document.querySelector('.explanation');
   const views = {
     plans: {
       text: 'The colours bring your calendars together. Blue is for the studio, pink is personal and green is for the team.',
@@ -10,12 +13,10 @@
       alt: 'The timeline labels the design review Now and counts down 45 minutes to coffee.'
     },
     gap: {
-      text: document.querySelector('.explanation').textContent,
-      alt: document.querySelector('#sample-image').alt
+      text: status.textContent,
+      alt: image.alt
     }
   };
-  const image = document.querySelector('#sample-image');
-  const status = document.querySelector('.explanation');
   const choices = Array.from(document.querySelectorAll('[data-scene]'));
   for (const link of choices) {
     const button = document.createElement('button');
@@ -41,10 +42,14 @@
     });
   }
 
-  const movie = document.querySelector('#movie');
-  if (!movie.showModal) return;
-  const player = movie.querySelector('video');
+})();
+
+// Both pages use native image links when dialogs or scripts are unavailable.
+(() => {
   const photo = document.querySelector('#photo');
+  if (!photo?.showModal) return;
+  const movie = document.querySelector('#movie');
+  const player = movie?.querySelector('video');
   const enlarge = photo.querySelector('img');
   const zoom = photo.querySelector('#zoom');
   const surface = photo.querySelector('.picture-scroll');
@@ -52,14 +57,16 @@
     zoom.setAttribute('aria-pressed', String(active));
     zoom.textContent = active ? 'Fit image' : 'Zoom in';
     surface.classList.toggle('magnified', active);
-    surface.scrollTo(0, 0);
+    // Skip blank space to the left of the setup panel on small screens.
+    const left = active ? Number(surface.dataset.zoomLeft || 0) * surface.scrollWidth : 0;
+    surface.scrollTo(left, 0);
     if (active) {
       surface.tabIndex = 0;
       surface.focus({preventScroll:true});
     } else surface.removeAttribute('tabindex');
   }
   zoom.addEventListener('click', () => tour_setZoom(zoom.getAttribute('aria-pressed') !== 'true'));
-  for (const dialog of [movie, photo]) {
+  for (const dialog of document.querySelectorAll('#movie, #photo')) {
     dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;

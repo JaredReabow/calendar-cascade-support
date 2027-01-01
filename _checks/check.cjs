@@ -75,6 +75,31 @@ async function check_mac_diagnostics(page, file) {
   }
 }
 
+// The same full-resolution PNG must remain available without the dialog script.
+async function check_desktop_previews(page, file) {
+  const expected = file === 'support.html'
+    ? [['windows-setup', 1920, 1080, /Add calendar file.*Local diagnostic summary.*Back and Next/]]
+    : [['windows-timeline', 1920, 1080, /Design Studio.*Family.*Rowing Club/],
+       ['linux-timeline', 1440, 940, /Studio.*Personal.*Community/]];
+  const previews = page.locator('.desktop-preview[data-photo]');
+  assert.equal(await previews.count(), expected.length);
+  for (const [index, [name, width, height, description]] of expected.entries()) {
+    const preview = previews.nth(index);
+    const path = 'assets/screens/' + name + '.png';
+    assert.equal(await preview.getAttribute('href'), path);
+    assert.match(await preview.innerText(), /Enlarge/);
+    const image = preview.locator('img');
+    assert.equal(await image.getAttribute('src'), path);
+    assert.match(await image.getAttribute('alt'), description);
+    // WebKit waits for a lazy image to approach the viewport before fetching it.
+    await preview.scrollIntoViewIfNeeded();
+    assert.deepEqual(await image.evaluate(async img => {
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight];
+    }), [width, height]);
+  }
+}
+
 // Verify navigation and layouts, including the App Store support and privacy URLs.
 async function check_page(page, file, audit) {
   const response = await page.goto(new URL(file, base).href);
@@ -88,18 +113,7 @@ async function check_page(page, file, audit) {
     for (const expected of [windowsStore,linuxStore]) {
       assert.ok(hrefs.includes(expected), file + ' must link to ' + expected);
     }
-  }
-  if (file === '') {
-    const preview = page.locator('.desktop-preview[data-photo]');
-    assert.equal(await preview.getAttribute('href'), 'assets/screens/linux-timeline.png');
-    // WebKit waits for a lazy image to approach the viewport before fetching it.
-    await preview.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector('.desktop-preview img').naturalWidth > 0);
-    const dimensions = await preview.locator('img').evaluate(async img => {
-      await img.decode();
-      return [img.naturalWidth, img.naturalHeight];
-    });
-    assert.deepEqual(dimensions, [1440, 940]);
+    await check_desktop_previews(page, file);
   }
   for (const width of sizes) {
     await page.setViewportSize({width, height:width < 800 ? 830 : 900});
@@ -120,8 +134,15 @@ async function check_page(page, file, audit) {
       }
       const platforms = [...document.querySelectorAll('.platform')].map(node => node.getBoundingClientRect());
       const overlaps = (a,b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
-      const preview = document.querySelector('.desktop-preview')?.getBoundingClientRect();
-      if (preview && platforms.some(card => overlaps(card, preview))) errors.push('preview overlaps store links');
+      const previews = [...document.querySelectorAll('.desktop-preview img')].map(img => img.getBoundingClientRect());
+      if (previews.some(p => platforms.some(card => overlaps(card, p)))) errors.push('preview overlaps store links');
+      if (previews.length === 2) {
+        const [win, linux] = previews;
+        if (overlaps(win, linux)) errors.push('timeline previews overlap');
+        if (width <= 640 ? linux.top < win.bottom : Math.abs(win.bottom - linux.bottom) > 1) {
+          errors.push('timeline previews should stack on phones and align on wider screens');
+        }
+      }
       if (platforms.some((a,i) => platforms.some((b,j) => j > i && overlaps(a,b)))) errors.push('.platform overlap');
       for (const selector of ['.actions', '.choices']) {
         if (document.querySelector(selector)?.offsetHeight > 65) errors.push(selector + ' wrap');
@@ -269,6 +290,36 @@ async function check_downloads(page, engine) {
   }
 }
 
+// Exercise the shared zoom controls and focus return on both pages.
+async function check_pictures(page, audit) {
+  await page.setViewportSize({width:390,height:844});
+  for (const link of await page.locator('[data-photo]').all()) {
+    await link.scrollIntoViewIfNeeded();
+    await link.focus();
+    await link.press('Enter');
+    const photo = page.locator('#photo[open]');
+    await photo.locator('img').evaluate(el => el.decode());
+    assert.equal(await photo.locator('img').evaluate(el=>el.src), await link.evaluate(el=>el.href));
+    await photo.locator('#zoom').click();
+    assert.ok(await photo.locator('.picture-scroll').evaluate(el => el.scrollWidth > el.clientWidth));
+    if (await link.evaluate(el => el.matches('.desktop-preview'))) {
+      assert.ok(await photo.locator('img').evaluate(img => img.width >= img.naturalWidth),
+        'Desktop text must reach native size on phones');
+      if (await link.evaluate(el => el.closest('.article') !== null)) {
+        assert.ok(await photo.locator('.picture-scroll').evaluate(el => {
+          const panelLeft = el.scrollWidth * 375 / 1920 - el.scrollLeft;
+          return panelLeft >= 0 && panelLeft < el.clientWidth / 4;
+        }), 'Zoom should start at the setup instructions');
+      }
+    }
+    await photo.locator('#zoom').click();
+    if (audit && await link.evaluate(el=>!!el.closest('.product, .article'))) await check_accessibility(page);
+    await page.keyboard.press('Escape');
+    await photo.waitFor({state:'hidden'});
+    assert.ok(await link.evaluate(el => el === document.activeElement), 'Return focus to image link');
+  }
+}
+
 async function check_tour(page, audit) {
   for (const [scene,file] of [['plans','plain'],['time','counts'],['gap','free']]) {
     const control = page.locator('[data-scene="'+scene+'"]');
@@ -280,22 +331,7 @@ async function check_tour(page, audit) {
     assert.ok((await img.getAttribute('src')).endsWith('/'+file+'.webp'));
     assert.ok((await page.locator('#sample a').getAttribute('href')).endsWith('/'+file+'.webp'));
   }
-  await page.setViewportSize({width:390,height:844});
-  for (const link of await page.locator('[data-photo]').all()) {
-    await link.scrollIntoViewIfNeeded();
-    await link.focus();
-    await link.press('Enter');
-    const photo = page.locator('#photo[open]');
-    await photo.locator('img').evaluate(el => el.decode());
-    assert.equal(await photo.locator('img').evaluate(el=>el.src), await link.evaluate(el=>el.href));
-    await photo.locator('#zoom').click();
-    assert.ok(await photo.locator('.picture-scroll').evaluate(el => el.scrollWidth > el.clientWidth));
-    await photo.locator('#zoom').click();
-    if (audit && await link.evaluate(el=>!!el.closest('.product'))) await check_accessibility(page);
-    await page.keyboard.press('Escape');
-    await photo.waitFor({state:'hidden'});
-    assert.ok(await link.evaluate(el => el === document.activeElement), 'Return focus to image link');
-  }
+  await check_pictures(page, audit);
   await page.locator('.faq details:last-child summary').click();
   assert.equal(await page.locator('.faq details:last-child').evaluate(el=>el.open), true);
   await page.locator('[data-watch]').click();
@@ -330,6 +366,7 @@ async function check_browser(engine) {
     const audit = engine === chromium;
     await check_page(page,'support.html',audit);
     await check_support(page,engine,audit);
+    await check_pictures(page,audit);
     for (const file of ['privacy.html', '']) await check_page(page,file,audit);
     assert.ok(!requests.some(u => u.endsWith('.mp4')), 'The movie should load on demand');
     await check_downloads(page,engine);
@@ -338,7 +375,9 @@ async function check_browser(engine) {
     const plain = await browser.newPage({javaScriptEnabled:false, viewport:{width:375,height:800}});
     await plain.goto(new URL('support.html',base).href);
     await check_support(plain,engine,false);
+    await check_desktop_previews(plain,'support.html');
     await plain.goto(base.href);
+    await check_desktop_previews(plain,'');
     assert.equal(await plain.locator('a[data-scene]').count(), 3);
     assert.equal(await plain.locator('[data-watch]').getAttribute('href'),'assets/screens/tour.mp4');
     assert.equal(await plain.locator('a.badge').first().getAttribute('href'),store);
@@ -346,7 +385,7 @@ async function check_browser(engine) {
     assert.equal(await plain.locator('#desktop a[href="'+linuxStore+'"]').count(), 1);
     await check_downloads(plain,engine);
     await check_fallback(browser);
-    reports.push(engine.name()+' passed hero typography with loaded and blocked fonts, the desktop download shortcut, Windows setup copy, Mac diagnostics disclosures, support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+    reports.push(engine.name()+' passed hero typography with loaded and blocked fonts, the desktop download shortcut, Windows setup and desktop previews, Mac diagnostics disclosures, support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, native-size zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
   } finally { await browser.close(); }
 }
 
