@@ -174,6 +174,18 @@ async function check_support(page, engine, audit) {
   assert.equal(await choices.count(), 3);
   assert.ok(await page.locator('#mac').isChecked());
   await check_platform(page, 'mac');
+  // Keep the new shortcut and automatic checks scoped to the Mac preview.
+  const tour = page.locator('.mac-reference #mac-setup + p + ol + p');
+  assert.match(await tour.innerText(), /timeline to the front.*Help in the toolbar/);
+  assert.match(await page.locator('.mac-reference #mac-setup + p + ol + p + p').innerText(),
+    /^Mac 1\.0\.14 preview.*Command-\?.*If macOS Help search opens.*Down Arrow.*highlight CalendarCascade Help.*Return/);
+  const access = '.mac-reference #access + ol';
+  assert.match(await page.locator(access + ' + p').innerText(),
+    /^Mac 1\.0\.9 and 1\.0\.13.*Full Access.*Return to CalendarCascade.*Refresh.*quit and reopen/);
+  assert.match(await page.locator(access + ' + p + p').innerText(),
+    /^Mac 1\.0\.14 preview.*If macOS offers Quit & Reopen or Later, choose Later.*Full Access.*Return to CalendarCascade.*Calendar and Reminders.*Refresh/);
+  assert.match(await page.locator(access + ' + p + p + p').innerText(),
+    /^Optional reset.*still denied.*Reset Calendar Permission….*Reset Permission.*does not grant access.*Refresh/);
   assert.equal(await guide.getByRole('link').count(), 8);
   await page.locator('#mac').focus();
   for (const id of ['windows','linux']) {

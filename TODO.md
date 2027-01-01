@@ -9,6 +9,7 @@
 - [x] Match the top Store link and first setup steps to the computer selection, preserving bookmarked Mac answers.
 - [x] Explain the local report in Windows and Linux 1.0.13 and later, the Mac report where available and how to share selected lines privately with support.
 - [x] Show Windows users how to open setup and update to 1.0.14 if the taskbar covers the controls at 200% scaling.
+- [x] Explain Mac Calendar access recovery and toolbar Help, with separate preview steps for 1.0.14 and an optional reset.
 - [x] Keep the support and privacy links used by the App Store.
 - [x] Check layout, accessibility, controls and full video playback locally.
 - [x] Keep the opening heading together if web fonts fail and allow reflow when readers enlarge the text.

@@ -2,6 +2,7 @@
 
 ## 1 January 2027
 
+- Find the Mac toolbar tour and restore Calendar access. Separate preview steps cover permission changes and the Help shortcut in Mac 1.0.14.
 - Open Windows setup with F1 and find the 1.0.14 update if the taskbar covers Back or Next at 200% scaling.
 - Find the local report in Windows and Linux 1.0.13 and later, with separate steps for Mac and versions without a report.
 - Find guided .ics imports on Linux and see how the Local diagnostic summary counts readable calendars and visible events.

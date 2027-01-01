@@ -71,3 +71,9 @@ Replaced the earlier check that kept these features off the Linux card. The new 
 Added the Microsoft Store update path for Windows users whose taskbar covers Back or Next at 200% scaling. The support guide explains how to open setup with F1 and move between steps with the arrow keys. It now covers the local report from 1.0.13 onwards on Windows and Linux and describes the Mac report only when Setup is available.
 
 Checked the guidance against the recorded Windows 11 ARM64 Store upgrade to 1.0.14.0 and the desktop keyboard controls. Local headless Chromium and WebKit passed at 16 widths, including the new setup and report checks with and without scripts, keyboard navigation, Store links, blocked fonts, zoom and full 22-second playback. Chromium passed the accessibility scans.
+
+## 1 January 2027 UTC · Mac Calendar access and Help
+
+Clarified how to recheck Calendar access in Mac 1.0.9 and 1.0.13. Kept the reset optional and explained how to open the toolbar tour. Separate preview guidance for Mac 1.0.14 covers choosing Later when offered, returning to the app to recheck access, using Refresh and selecting CalendarCascade Help when Command-? opens macOS Help search.
+
+Checked the steps against the Mac access guide, earlier toolbar labels and the recorded signed Mac 1.0.14 Help test. Local headless WebKit and Chromium passed at 16 widths, including version-specific Mac instructions with and without scripts, keyboard navigation, Store links, font fallback, zoom and full 22-second playback. Chromium passed the accessibility scans.
