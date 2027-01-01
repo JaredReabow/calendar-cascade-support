@@ -13,6 +13,7 @@
 - [x] Keep the opening heading together if web fonts fail and allow reflow when readers enlarge the text.
 - [x] Make the existing Windows and Linux Store links reachable by keyboard from the opening screen on mobile and desktop.
 - [x] Highlight guided setup and the local summary on the Windows card for the x64 and ARM64 release.
+- [x] Explain the shared Mac diagnostics fields, separate sharing controls and the effect of opting out on queued reports in 1.0.8 and 1.0.9.
 - [ ] Update the Linux card once the matching setup and local summary features are confirmed in the Snap Store.
 
 Run the same browser checks against the live site after each deployment.

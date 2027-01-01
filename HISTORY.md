@@ -53,3 +53,9 @@ Local Chromium and WebKit checks passed at 14 widths, including keyboard navigat
 The public HTTPS page loaded both fonts and kept its two-line heading across 31 WebKit widths. The 1230-pixel WebKit file preview omitted both fonts. Blocking font requests over local HTTP reproduced the isolated “in” in WebKit and Chromium. Adjusted only the fallback face for the italic words in the opening headline and allowed them to wrap at larger text sizes.
 
 Checked 320 through 1920 pixels with both fonts available, each blocked separately and both blocked together. No heading wrapped to three lines or overflowed at normal size. The 1230-pixel WebKit file preview now shows two lines. The full local Chromium and WebKit suite passed at 16 widths, with additional blocked-font checks including 150% text, keyboard navigation, zoom and complete playback. Chromium passed the accessibility scan.
+
+## 1 January 2027 UTC · Mac diagnostics disclosures
+
+Updated the privacy policy and support guide to explain how the random installation ID links optional usage and crash reports. Both pages describe the sharing settings and app details included in each report, what stays private and what happens to queued deliveries and receipts after opting out on Mac 1.0.8 and 1.0.9. The policy now takes effect on 1 January 2027.
+
+Checked the fields against the Mac telemetry source and the toolbar and switch labels against builds 32 and 33. Added checks for both disclosures and their link. Local headless WebKit and Chromium passed at 16 widths, including keyboard navigation with and without scripts, blocked fonts, zoom and full 22-second playback. Chromium passed the accessibility scans.

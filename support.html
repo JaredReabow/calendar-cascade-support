@@ -144,8 +144,12 @@
   <p>Review the text first. <strong>Copy Report</strong> on Mac and <strong>Copy summary</strong> on Windows and Linux put it on your clipboard. Nothing is sent to support automatically. If you <a href="#contact">email support</a>, paste only the relevant lines. Leave out names, event details, screenshots, calendar files and passwords.</p>
   <p><a href="#guide">Choose another topic</a></p>
 
-  <h2>Privacy and diagnostics</h2>
-  <p>On Mac, your calendar and event contents stay on your Mac. Optional usage and crash diagnostics are off by default; you can choose whether to share them in CalendarCascade’s <strong>Privacy</strong> settings. The reports cover app usage and reliability. Calendar events and account names stay out of reports. Read the <a href="privacy.html">privacy policy</a> for details.</p>
+  <section id="mac-diagnostics">
+    <h2>Privacy and diagnostics</h2>
+    <p>On Mac, usage and crash reports are both off by default. In versions 1.0.8 and 1.0.9, choose <strong>Privacy</strong> in the toolbar. You can change <strong>Share anonymous usage data</strong> and <strong>Share anonymous crash diagnostics</strong> separately.</p>
+    <p>Both types of report include a random installation ID that links reports from the same installation. They also include the app version, platform, processor architecture and the state of both sharing switches when the app prepares the report. Crash and error reports use a fingerprint to identify recurring problems. Neither type includes calendar or event contents or account names.</p>
+    <p>Turning off a switch stops new collection for that type of report. In Mac versions 1.0.8 and 1.0.9, the app may still send a queued report or finish a delivery already in progress. A receipt may reappear under <strong>Last successful receipt</strong>. Turning off sharing cannot recall reports already sent. Read the <a href="privacy.html#mac-diagnostics">Mac diagnostics privacy details</a>.</p>
+  </section>
   <p>The Microsoft Store and Snapcraft editions read your selected .ics files locally and do not include the Mac app’s optional usage and crash diagnostics.</p>
 
   <h2 id="contact" tabindex="-1">Contact support</h2>

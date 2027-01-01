@@ -22,7 +22,7 @@
   </header>
 <main id="main" class="article">
   <h1>Privacy <em>policy</em></h1>
-  <p class="muted">Effective 28 December 2026</p>
+  <p class="muted">Effective 1 January 2027</p>
 
   <p>CalendarCascade is published by Jared Reabow for macOS, Windows and Linux. This policy explains what
   the app does with your information in each edition. Calendar data remains on your computer. Optional
@@ -43,12 +43,21 @@
     <li>A snapshot of your timeline, including events, any included reminders, calendar information and display settings, stored in a local container shared by the app and its widget.</li>
     <li>Your per-calendar visibility choices and styling options, stored in the app's preferences.</li>
   </ul>
-  <p>The app also stores your diagnostics consent and, if diagnostics are enabled, a random installation identifier and local diagnostic counters.</p>
+  <p>The app saves your sharing choices. If you enable diagnostics, it can also store a random installation ID, usage counters and a delivery receipt on your Mac.</p>
 
-  <h2>Optional Mac diagnostics</h2>
-  <p>Usage and crash diagnostics are off by default. You can choose whether to share them and can change your choice in the app's Privacy settings. If enabled, the app sends reports to the developer's service at updates.reabow.co. The service receives your network address as part of the connection and may derive a coarse country or region.</p>
-  <p>Usage reports can include a random installation identifier, app version, platform and architecture, running time, launch and action counts, and active-day counts. Crash reports contain app metadata and a fingerprint based on an error category. They do not include calendar or event contents, calendar or account names, raw error messages, paths or URLs. The installation identifier can link reports from the same installation.</p>
-  <p>Turning off both diagnostics options stops future reports and clears the local installation identifier and counters. For questions about previously received reports or deletion, contact the developer below.</p>
+  <section id="mac-diagnostics">
+    <h2>Optional Mac diagnostics</h2>
+    <p>Usage and crash reports are both off by default. You can turn each one on or off in CalendarCascade’s <strong>Privacy</strong> settings.</p>
+    <p>Both types of report include a random installation ID that links reports from the same installation. Each report also includes the app version, platform, processor architecture and the state of both sharing switches when the app prepares the report.</p>
+    <ul>
+      <li><strong>Usage reports</strong> include how long the app has been running and counts of launches, active days and actions in the app.</li>
+      <li><strong>Crash and error reports</strong> include the type of problem, an occurrence count and a fingerprint based on the error category and app details. This code helps us recognise recurring problems.</li>
+    </ul>
+    <p>Neither type includes calendar or event contents, calendar or account names, raw error messages, file paths or URLs.</p>
+    <p>If you enable sharing, the app sends reports to the developer’s service at updates.reabow.co. The service receives your network address as part of the connection and may derive a coarse country or region.</p>
+    <p>Turning off a switch stops new collection for that type of report. Turning off both also clears the installation ID and usage counters on your Mac. In Mac versions 1.0.8 and 1.0.9, the app may still send a queued report or finish a delivery already in progress. A delivery receipt may then reappear on your Mac.</p>
+    <p>Turning off sharing cannot recall reports already sent. For questions about reports the service has received or to request deletion, contact the developer below.</p>
+  </section>
 
   <h2>Mac widgets and calendar information</h2>
   <p>Widgets can use the saved snapshot. When <strong>Refresh Widgets in Background</strong> is on, widgets can also read updated events and any enabled dated reminders using existing permissions, including while the app is closed. macOS schedules widget updates. You can change this setting in the app’s sidebar.</p>

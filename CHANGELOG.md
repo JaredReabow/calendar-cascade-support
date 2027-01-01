@@ -1,5 +1,10 @@
 # Website changelog
 
+## 1 January 2027
+
+- Explain how the random installation ID links Mac usage and crash reports, what both reports include and where to change each sharing choice.
+- Clarify why Mac 1.0.8 and 1.0.9 may finish a delivery or show a receipt after you switch off sharing.
+
 ## 31 December 2026
 
 - Keep the opening heading on two lines when web fonts are unavailable and let it reflow for larger text.

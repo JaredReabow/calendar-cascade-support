@@ -53,12 +53,35 @@ async function check_fallback(browser) {
   } finally { await page.close(); }
 }
 
+// Both pages must disclose the fields shared by usage and crash reports.
+// Quote the switch names that shipped with the affected Mac releases.
+async function check_mac_diagnostics(page, file) {
+  const section = page.locator('#mac-diagnostics');
+  const text = (await section.innerText()).replace(/\s+/g, ' ');
+  assert.match(text, /usage and crash reports are both off by default/i);
+  assert.match(text, /Both types of report include a random installation ID that links reports from the same installation/);
+  assert.match(text, /app version, platform, processor architecture and the state of both sharing switches/);
+  assert.match(text, /Crash and error reports[^.]*fingerprint/);
+  assert.match(text, /Neither type includes calendar or event contents/);
+  assert.match(text, /stops new collection.*1\.0\.8 and 1\.0\.9.*send a queued report.*finish a delivery already in progress.*receipt may .*reappear/);
+  assert.match(text, /cannot recall reports already sent/);
+  if (file === 'support.html') {
+    assert.match(text, /Privacy in the toolbar.*Share anonymous usage data.*Share anonymous crash diagnostics.*Last successful receipt/);
+    assert.equal(await section.locator('a').getAttribute('href'), 'privacy.html#mac-diagnostics');
+  } else {
+    assert.match(text, /launches, active days and actions/);
+    assert.match(text, /raw error messages, file paths or URLs/);
+    assert.match(text, /updates\.reabow\.co.*network address/);
+  }
+}
+
 // Verify navigation and layouts, including the App Store support and privacy URLs.
 async function check_page(page, file, audit) {
   const response = await page.goto(new URL(file, base).href);
   assert.equal(response.status(), 200, file);
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator('h1').count(), 1);
+  if (file === 'support.html' || file === 'privacy.html') await check_mac_diagnostics(page, file);
   assert.equal(await page.locator('a.get:visible').getAttribute('href'), store);
   if (file === '' || file === 'support.html') {
     const hrefs = await page.locator('a[href]').evaluateAll(links => links.map(a => a.getAttribute('href')));
@@ -306,7 +329,7 @@ async function check_browser(engine) {
     assert.equal(await plain.locator('#desktop a[href="'+linuxStore+'"]').count(), 1);
     await check_downloads(plain,engine);
     await check_fallback(browser);
-    reports.push(engine.name()+' passed hero typography with loaded and blocked fonts, the desktop download shortcut, Windows setup copy, support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
+    reports.push(engine.name()+' passed hero typography with loaded and blocked fonts, the desktop download shortcut, Windows setup copy, Mac diagnostics disclosures, support shortcuts, local report guidance and keyboard navigation with and without scripts, layouts, Mac and desktop store links, stills, dialog focus, zoom, 22s playback and static fallback'+(audit?', plus axe checks':''));
   } finally { await browser.close(); }
 }
 
