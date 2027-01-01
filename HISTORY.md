@@ -65,3 +65,9 @@ Checked the fields against the Mac telemetry source and the toolbar and switch l
 Updated the Linux download card after CalendarCascade 1.0.13 reached the stable Snap Store channel for AMD64 (revision 8) and ARM64 (revision 9). Checked the setup and summary labels against the desktop app. The card explains where to import an .ics file and how to check the counts of readable calendars and visible events.
 
 Replaced the earlier check that kept these features off the Linux card. The new checks allow the platform label to appear in capitals and match the in-app labels exactly. Local headless WebKit and Chromium passed at 16 widths, including keyboard navigation with and without scripts, Store link checks, font fallback, zoom and full 22-second playback. Chromium passed the accessibility scans.
+
+## 1 January 2027 UTC · Windows 1.0.14 setup help
+
+Added the Microsoft Store update path for Windows users whose taskbar covers Back or Next at 200% scaling. The support guide explains how to open setup with F1 and move between steps with the arrow keys. It now covers the local report from 1.0.13 onwards on Windows and Linux and describes the Mac report only when Setup is available.
+
+Checked the guidance against the recorded Windows 11 ARM64 Store upgrade to 1.0.14.0 and the desktop keyboard controls. Local headless Chromium and WebKit passed at 16 widths, including the new setup and report checks with and without scripts, keyboard navigation, Store links, blocked fonts, zoom and full 22-second playback. Chromium passed the accessibility scans.

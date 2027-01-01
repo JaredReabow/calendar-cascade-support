@@ -221,13 +221,16 @@ async function check_support(page, engine, audit) {
     }
   }
   assert.match(await page.locator('#file-refresh + p').innerText(), /Refresh.*private copy.*new import/);
+  // The Windows scaling fix is separate from the availability of local reports.
+  assert.match(await page.locator('#windows-linux + p + ol + p').innerText(),
+    /Windows setup tip.*F1.*Setup and local checks.*taskbar.*Back.*Next.*200% scaling.*Updates & downloads.*Microsoft Store.*1\.0\.14.*left and right arrow keys/);
   // Both routes must stay discoverable on older versions without a report.
   const intro = page.locator('#local-report + p');
-  assert.match(await intro.innerText(), /1\.0\.13.*optional report.*older versions/);
+  assert.match(await intro.innerText(), /optional report.*Windows and Linux.*from version 1\.0\.13 onwards.*no report/);
   assert.deepEqual(await intro.locator('a').evaluateAll(links => links.map(a => a.hash)),
     ['#mac-missing', '#file-missing']);
   const examples = page.locator('#local-report + p + ul > li');
-  assert.match(await examples.first().innerText(), /Mac.*Setup.*Report.*Items are hidden by filters.*Hide All-Day Events/);
+  assert.match(await examples.first().innerText(), /Mac.*If you see Setup.*Report.*Items are hidden by filters.*Hide All-Day Events/);
   assert.match(await examples.last().innerText(), /Windows and Linux.*Setup and local checks.*Local diagnostic summary.*No readable copies.*Refresh.*\.ics export before.*remove/);
   assert.match(await page.locator('#local-report + p + ul + p').innerText(),
     /Review.*Copy Report.*Copy summary.*clipboard.*Nothing is sent.*only the relevant lines.*event details.*calendar files.*passwords/);
